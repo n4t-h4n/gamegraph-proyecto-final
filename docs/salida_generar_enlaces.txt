@@ -1,0 +1,136 @@
+======================================================================
+ VIDEOJUEGOS
+======================================================================
+
+> Astro Bot (2024) - Team Asobi
+   Q57450502   videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q126199700  videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q131784545  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q126201647  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q134575863  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+   Q131302556  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+
+> Baldur's Gate 3 (2023) - Larian Studios
+   Q64441774   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q4850488    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+
+> Bloodborne (2015) - FromSoftware
+   Q17154554   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q28360818   videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+   Q139323361  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q123017169  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q4927522    videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Q127163157  videojuego=True  titulo=False desarrolladora=False anio=False -> descartado
+   Q126695570  videojuego=True  titulo=False desarrolladora=False anio=False -> descartado
+
+> Dark Souls (2011) - FromSoftware
+   (Wikidata pide esperar 40 s...)
+   Q99431276   videojuego=False titulo=True  desarrolladora=True  anio=False -> descartado
+   Q1166232    videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q3702740    videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q28127226   videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Q20112508   videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q55728812   videojuego=True  titulo=False desarrolladora=False anio=False -> descartado
+   Q1762557    videojuego=False titulo=True  desarrolladora=False anio=True  -> descartado
+
+> Dark Souls III (2016) - FromSoftware
+   Q20112508   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q55381943   videojuego=False titulo=False desarrolladora=True  anio=False -> descartado
+   Q113283443  videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+
+> Elden Ring (2022) - FromSoftware
+   Q64826862   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q134546417  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q124706366  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q131435228  videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q135767772  videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+   Q135725592  videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+   Q117066091  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+
+> God of War (2018) - Santa Monica Studio
+   (Wikidata pide esperar 41 s...)
+   Q817369     videojuego=True  titulo=True  desarrolladora=True  anio=False -> descartado
+   Q18345138   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q1129452    videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q41863069   videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q141644728  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q390137     videojuego=False titulo=True  desarrolladora=True  anio=False -> descartado
+   Q317846     videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+
+> Hades (2020) - Supergiant Games
+   Q2569513    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q9284892    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q1418963    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q41410      videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q59756366   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q1521549    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q2328889    videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+
+> Hollow Knight (2017) - Team Cherry
+   Q29300592   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q63294487   videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q123017178  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q137438185  videojuego=False titulo=True  desarrolladora=False anio=False -> descartado
+   Q137398334  videojuego=False titulo=False desarrolladora=True  anio=False -> descartado
+   Q123378943  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Q116532051  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+
+> Sekiro: Shadows Die Twice (2019) - FromSoftware
+   Q54906424   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+
+> Super Mario Odyssey (2017) - Nintendo Entertainment Planning & Development
+   (Wikidata pide esperar 44 s...)
+   Q28234671   videojuego=True  titulo=True  desarrolladora=False anio=True  -> descartado
+   Q55525413   videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Sin enlace: 0 candidatos cumplen las 4 condiciones.
+
+> The Legend of Zelda: Breath of the Wild (2017) - Nintendo Entertainment Planning & Development
+   Q17185964   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q64577191   videojuego=True  titulo=False desarrolladora=True  anio=False -> descartado
+   Q134726586  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Q103821157  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+   Q110465354  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+   Q116855305  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+   Q116855235  videojuego=False titulo=False desarrolladora=False anio=True  -> descartado
+
+> The Legend of Zelda: Tears of the Kingdom (2023) - Nintendo Entertainment Planning & Development
+   Q64577191   videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q134726574  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+
+> The Witcher 3: Wild Hunt (2015) - CD Projekt Red
+   (Wikidata pide esperar 42 s...)
+   Q4267401    videojuego=True  titulo=True  desarrolladora=True  anio=True  -> ACEPTADO
+   Q24807230   videojuego=False titulo=False desarrolladora=True  anio=False -> descartado
+   Q24807225   videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+   Q105853242  videojuego=False titulo=False desarrolladora=False anio=False -> descartado
+   Q139942913  videojuego=False titulo=False desarrolladora=True  anio=False -> descartado
+   Q141482840  videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+   Q141482616  videojuego=False titulo=False desarrolladora=True  anio=True  -> descartado
+
+======================================================================
+ PLATAFORMAS (valores P400 de los juegos enlazados)
+======================================================================
+   Nintendo Switch      -> wd:Q19610114
+   PC (Windows)         -> wd:Q1406
+   PlayStation 3        -> wd:Q10683
+   PlayStation 4        -> wd:Q5014725
+   PlayStation 5        -> wd:Q63184502
+   Wii U                -> wd:Q56942
+   Xbox 360             -> wd:Q48263
+   Xbox One             -> wd:Q13361286
+   Xbox Series X/S      -> wd:Q98973368
+
+======================================================================
+ GÉNEROS (valores P136 de los juegos enlazados)
+======================================================================
+   Acción               sin enlace (0 coincidencias)
+   Acción-aventura      -> wd:Q343568
+   Metroidvania         -> wd:Q19643088
+   Mundo abierto        sin enlace (0 coincidencias)
+   Plataformas          -> wd:Q828322
+   Roguelike            -> wd:Q1143132
+   Rol                  -> wd:Q744038
+   Rol de acción        -> wd:Q1422746
+   Rol por turnos       sin enlace (0 coincidencias)
+
+13 de 14 videojuegos enlazados; 36 enlaces owl:sameAs guardados en enlaces/enlaces_wikidata.ttl

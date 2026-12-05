@@ -1,0 +1,16 @@
+# Titulo: Resumen por desarrolladora
+# Proposito: Para cada desarrolladora, contar sus juegos y los premios "Juego del año" que ganaron. Recorre la relación al revés con ^gg:desarrolladoPor, que equivale a la propiedad inversa gg:desarrolla.
+# Tecnicas: ruta inversa (^), OPTIONAL, GROUP BY, COUNT DISTINCT, HAVING
+PREFIX gg: <http://gamegraph.org/ontologia#>
+
+SELECT ?desarrolladora ?pais (COUNT(DISTINCT ?juego) AS ?juegos) (COUNT(DISTINCT ?premio) AS ?premios)
+WHERE {
+  ?d a gg:Desarrolladora ;
+     gg:nombre ?desarrolladora ;
+     gg:pais ?pais ;
+     ^gg:desarrolladoPor ?juego .
+  OPTIONAL { ?juego gg:ganoPremio ?premio . }
+}
+GROUP BY ?desarrolladora ?pais
+HAVING (COUNT(DISTINCT ?juego) >= 1)
+ORDER BY DESC(?juegos) DESC(?premios)

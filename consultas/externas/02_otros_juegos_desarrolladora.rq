@@ -1,0 +1,12 @@
+# Titulo: Otros juegos de una desarrolladora en Wikidata (endpoint externo)
+# Proposito: Descubrir juegos de una desarrolladora enlazada que todavía no están en GameGraph, para importarlos.
+# Endpoint: https://query.wikidata.org/sparql
+# Parametro: Q2414469 = FromSoftware
+SELECT ?juego ?juegoLabel (MIN(?fecha) AS ?lanzamiento) WHERE {
+  ?juego wdt:P31 wd:Q7889 ;
+         wdt:P178 wd:Q2414469 ;
+         wdt:P577 ?fecha .
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en,mul". }
+}
+GROUP BY ?juego ?juegoLabel
+ORDER BY DESC(?lanzamiento)

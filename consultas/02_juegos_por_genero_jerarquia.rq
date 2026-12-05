@@ -1,0 +1,15 @@
+# Titulo: Juegos de un género incluyendo sus subgéneros
+# Proposito: Encontrar todos los juegos de "Acción" aunque estén clasificados en un subgénero (Acción-aventura, Metroidvania, Plataformas). Usa la jerarquía de géneros de la ontología.
+# Tecnicas: SELECT, ruta de propiedades (esSubgeneroDe*), GROUP_CONCAT
+PREFIX gg: <http://gamegraph.org/ontologia#>
+
+SELECT ?titulo (GROUP_CONCAT(DISTINCT ?nombreGenero; separator=", ") AS ?generos)
+WHERE {
+  ?juego a gg:Videojuego ;
+         gg:titulo ?titulo ;
+         gg:tieneGenero ?genero .
+  ?genero gg:esSubgeneroDe* gg:Accion ;
+          gg:nombre ?nombreGenero .
+}
+GROUP BY ?titulo
+ORDER BY ?titulo

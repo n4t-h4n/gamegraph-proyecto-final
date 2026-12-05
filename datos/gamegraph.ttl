@@ -1,0 +1,461 @@
+###############################################################################
+#  GameGraph – Ontología y datos del dominio de videojuegos
+#  Proyecto final (integra los avances 1 y 2)
+#  Autor: Marcelo Vieri Silva Cabrera
+###############################################################################
+
+@prefix gg:   <http://gamegraph.org/ontologia#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dc:   <http://purl.org/dc/terms/> .
+
+<http://gamegraph.org/ontologia>
+    a owl:Ontology ;
+    rdfs:label "GameGraph"@es ;
+    rdfs:comment "Ontología para representar videojuegos, sus desarrolladoras, géneros, plataformas, sagas, premios y las reseñas de los jugadores."@es ;
+    dc:creator "Marcelo Vieri Silva Cabrera" ;
+    owl:versionInfo "1.0 (Proyecto final)" .
+
+###############################################################################
+#  1. CLASES
+###############################################################################
+
+gg:Videojuego a owl:Class ;
+    rdfs:label "Videojuego"@es ;
+    rdfs:comment "Juego electrónico publicado. Es el concepto central del dominio."@es ;
+    # Todo videojuego tiene al menos una desarrolladora y al menos una plataforma
+    rdfs:subClassOf [ a owl:Restriction ;
+                      owl:onProperty gg:desarrolladoPor ;
+                      owl:someValuesFrom gg:Desarrolladora ] ,
+                    [ a owl:Restriction ;
+                      owl:onProperty gg:disponibleEn ;
+                      owl:someValuesFrom gg:Plataforma ] .
+
+gg:Desarrolladora a owl:Class ;
+    rdfs:label "Desarrolladora"@es ;
+    rdfs:comment "Empresa o estudio que crea videojuegos."@es .
+
+gg:Genero a owl:Class ;
+    rdfs:label "Género"@es ;
+    rdfs:comment "Categoría de juego (rol, acción, metroidvania...). Un género puede ser subgénero de otro."@es .
+
+gg:Plataforma a owl:Class ;
+    rdfs:label "Plataforma"@es ;
+    rdfs:comment "Sistema en el que se puede ejecutar un videojuego."@es .
+
+gg:Consola a owl:Class ;
+    rdfs:subClassOf gg:Plataforma ;
+    rdfs:label "Consola"@es ;
+    rdfs:comment "Plataforma dedicada a videojuegos (doméstica, portátil o híbrida)."@es .
+
+gg:Computadora a owl:Class ;
+    rdfs:subClassOf gg:Plataforma ;
+    rdfs:label "Computadora"@es ;
+    rdfs:comment "Plataforma de propósito general, como un PC."@es .
+
+gg:Saga a owl:Class ;
+    rdfs:label "Saga"@es ;
+    rdfs:comment "Serie o franquicia que agrupa varios videojuegos."@es .
+
+gg:Premio a owl:Class ;
+    rdfs:label "Premio"@es ;
+    rdfs:comment "Reconocimiento otorgado a un videojuego en una edición concreta."@es .
+
+gg:Jugador a owl:Class ;
+    rdfs:label "Jugador"@es ;
+    rdfs:comment "Usuario de la aplicación que juega y reseña videojuegos."@es .
+
+gg:Resena a owl:Class ;
+    rdfs:label "Reseña"@es ;
+    rdfs:comment "Opinión y calificación que un jugador da a un videojuego."@es ;
+    # Toda reseña evalúa exactamente un videojuego
+    rdfs:subClassOf [ a owl:Restriction ;
+                      owl:onProperty gg:evalua ;
+                      owl:qualifiedCardinality "1"^^xsd:nonNegativeInteger ;
+                      owl:onClass gg:Videojuego ] .
+
+# Las clases principales no comparten individuos
+[] a owl:AllDisjointClasses ;
+   owl:members ( gg:Videojuego gg:Desarrolladora gg:Genero gg:Plataforma
+                 gg:Saga gg:Premio gg:Jugador gg:Resena ) .
+
+gg:Consola owl:disjointWith gg:Computadora .
+
+###############################################################################
+#  2. PROPIEDADES DE OBJETO (relaciones entre clases)
+###############################################################################
+
+gg:desarrolladoPor a owl:ObjectProperty ;
+    rdfs:label "desarrollado por"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range  gg:Desarrolladora .
+
+gg:desarrolla a owl:ObjectProperty ;
+    rdfs:label "desarrolla"@es ;
+    owl:inverseOf gg:desarrolladoPor ;
+    rdfs:domain gg:Desarrolladora ;
+    rdfs:range  gg:Videojuego .
+
+gg:tieneGenero a owl:ObjectProperty ;
+    rdfs:label "tiene género"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range  gg:Genero .
+
+gg:esSubgeneroDe a owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "es subgénero de"@es ;
+    rdfs:domain gg:Genero ;
+    rdfs:range  gg:Genero .
+
+gg:disponibleEn a owl:ObjectProperty ;
+    rdfs:label "disponible en"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range  gg:Plataforma .
+
+gg:perteneceASaga a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "pertenece a saga"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range  gg:Saga .
+
+gg:ganoPremio a owl:ObjectProperty ;
+    rdfs:label "ganó premio"@es ;
+    rdfs:domain gg:Videojuego ;
+    rdfs:range  gg:Premio .
+
+gg:escribe a owl:ObjectProperty , owl:InverseFunctionalProperty ;
+    rdfs:label "escribe"@es ;
+    rdfs:domain gg:Jugador ;
+    rdfs:range  gg:Resena .
+
+gg:evalua a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:label "evalúa"@es ;
+    rdfs:domain gg:Resena ;
+    rdfs:range  gg:Videojuego .
+
+gg:haJugado a owl:ObjectProperty ;
+    rdfs:label "ha jugado"@es ;
+    rdfs:domain gg:Jugador ;
+    rdfs:range  gg:Videojuego .
+
+###############################################################################
+#  3. PROPIEDADES DE DATOS (atributos)
+###############################################################################
+
+gg:titulo a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "título"@es ;
+    rdfs:domain gg:Videojuego ; rdfs:range xsd:string .
+
+gg:fechaLanzamiento a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fecha de lanzamiento"@es ;
+    rdfs:comment "Primera fecha de lanzamiento mundial."@es ;
+    rdfs:domain gg:Videojuego ; rdfs:range xsd:date .
+
+gg:clasificacionEdad a owl:DatatypeProperty ;
+    rdfs:label "clasificación por edad (ESRB)"@es ;
+    rdfs:domain gg:Videojuego ; rdfs:range xsd:string .
+
+gg:modoJuego a owl:DatatypeProperty ;
+    rdfs:label "modo de juego"@es ;
+    rdfs:domain gg:Videojuego ; rdfs:range xsd:string .
+
+gg:nombre a owl:DatatypeProperty ;
+    rdfs:label "nombre"@es ;
+    rdfs:comment "Nombre de una desarrolladora, género, plataforma, saga o premio."@es ;
+    rdfs:range xsd:string .
+
+gg:pais a owl:DatatypeProperty ;
+    rdfs:label "país"@es ;
+    rdfs:range xsd:string .
+
+gg:anioFundacion a owl:DatatypeProperty ;
+    rdfs:label "año de fundación"@es ;
+    rdfs:domain gg:Desarrolladora ; rdfs:range xsd:integer .
+
+gg:fabricante a owl:DatatypeProperty ;
+    rdfs:label "fabricante"@es ;
+    rdfs:domain gg:Plataforma ; rdfs:range xsd:string .
+
+gg:anioLanzamiento a owl:DatatypeProperty ;
+    rdfs:label "año de lanzamiento"@es ;
+    rdfs:domain gg:Plataforma ; rdfs:range xsd:integer .
+
+gg:categoria a owl:DatatypeProperty ;
+    rdfs:label "categoría"@es ;
+    rdfs:domain gg:Premio ; rdfs:range xsd:string .
+
+gg:anio a owl:DatatypeProperty ;
+    rdfs:label "año"@es ;
+    rdfs:domain gg:Premio ; rdfs:range xsd:integer .
+
+gg:nombreUsuario a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "nombre de usuario"@es ;
+    rdfs:domain gg:Jugador ; rdfs:range xsd:string .
+
+gg:edad a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "edad"@es ;
+    rdfs:domain gg:Jugador ; rdfs:range xsd:integer .
+
+gg:puntuacion a owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "puntuación (1 a 5)"@es ;
+    rdfs:domain gg:Resena ; rdfs:range xsd:integer .
+
+gg:comentario a owl:DatatypeProperty ;
+    rdfs:label "comentario"@es ;
+    rdfs:domain gg:Resena ; rdfs:range xsd:string .
+
+gg:fecha a owl:DatatypeProperty ;
+    rdfs:label "fecha de la reseña"@es ;
+    rdfs:domain gg:Resena ; rdfs:range xsd:date .
+
+###############################################################################
+#  4. INDIVIDUOS
+###############################################################################
+
+# ---------- Desarrolladoras ----------
+gg:FromSoftware a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "FromSoftware" ; gg:pais "Japón" ; gg:anioFundacion 1986 .
+
+gg:NintendoEPD a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Nintendo Entertainment Planning & Development" ; gg:pais "Japón" ; gg:anioFundacion 2015 .
+
+gg:TeamCherry a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Team Cherry" ; gg:pais "Australia" ; gg:anioFundacion 2014 .
+
+# ---------- Géneros (con jerarquía mediante esSubgeneroDe) ----------
+gg:Rol a owl:NamedIndividual , gg:Genero ; gg:nombre "Rol" .
+gg:RolDeAccion a owl:NamedIndividual , gg:Genero ; gg:nombre "Rol de acción" ; gg:esSubgeneroDe gg:Rol .
+gg:Accion a owl:NamedIndividual , gg:Genero ; gg:nombre "Acción" .
+gg:AccionAventura a owl:NamedIndividual , gg:Genero ; gg:nombre "Acción-aventura" ; gg:esSubgeneroDe gg:Accion .
+gg:Metroidvania a owl:NamedIndividual , gg:Genero ; gg:nombre "Metroidvania" ; gg:esSubgeneroDe gg:AccionAventura .
+gg:MundoAbierto a owl:NamedIndividual , gg:Genero ; gg:nombre "Mundo abierto" .
+
+# ---------- Plataformas ----------
+gg:PC a owl:NamedIndividual , gg:Computadora ; gg:nombre "PC (Windows)" ; gg:fabricante "Varios" .
+gg:PlayStation4 a owl:NamedIndividual , gg:Consola ; gg:nombre "PlayStation 4" ; gg:fabricante "Sony" ; gg:anioLanzamiento 2013 .
+gg:PlayStation5 a owl:NamedIndividual , gg:Consola ; gg:nombre "PlayStation 5" ; gg:fabricante "Sony" ; gg:anioLanzamiento 2020 .
+gg:XboxOne a owl:NamedIndividual , gg:Consola ; gg:nombre "Xbox One" ; gg:fabricante "Microsoft" ; gg:anioLanzamiento 2013 .
+gg:XboxSeriesXS a owl:NamedIndividual , gg:Consola ; gg:nombre "Xbox Series X/S" ; gg:fabricante "Microsoft" ; gg:anioLanzamiento 2020 .
+gg:NintendoSwitch a owl:NamedIndividual , gg:Consola ; gg:nombre "Nintendo Switch" ; gg:fabricante "Nintendo" ; gg:anioLanzamiento 2017 .
+gg:WiiU a owl:NamedIndividual , gg:Consola ; gg:nombre "Wii U" ; gg:fabricante "Nintendo" ; gg:anioLanzamiento 2012 .
+
+# ---------- Sagas ----------
+gg:SagaDarkSouls a owl:NamedIndividual , gg:Saga ; gg:nombre "Dark Souls" .
+gg:SagaZelda a owl:NamedIndividual , gg:Saga ; gg:nombre "The Legend of Zelda" .
+gg:SagaHollowKnight a owl:NamedIndividual , gg:Saga ; gg:nombre "Hollow Knight" .
+
+# ---------- Premios ----------
+gg:TGA_GOTY_2017 a owl:NamedIndividual , gg:Premio ;
+    gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2017 .
+gg:TGA_GOTY_2019 a owl:NamedIndividual , gg:Premio ;
+    gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2019 .
+gg:TGA_GOTY_2022 a owl:NamedIndividual , gg:Premio ;
+    gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2022 .
+
+# ---------- Videojuegos ----------
+gg:EldenRing a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Elden Ring" ;
+    gg:fechaLanzamiento "2022-02-25"^^xsd:date ;
+    gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" , "Multijugador en línea" ;
+    gg:desarrolladoPor gg:FromSoftware ;
+    gg:tieneGenero gg:RolDeAccion , gg:MundoAbierto ;
+    gg:disponibleEn gg:PC , gg:PlayStation4 , gg:PlayStation5 , gg:XboxOne , gg:XboxSeriesXS ;
+    gg:ganoPremio gg:TGA_GOTY_2022 .
+
+gg:DarkSoulsIII a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Dark Souls III" ;
+    gg:fechaLanzamiento "2016-03-24"^^xsd:date ;
+    gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" , "Multijugador en línea" ;
+    gg:desarrolladoPor gg:FromSoftware ;
+    gg:tieneGenero gg:RolDeAccion ;
+    gg:disponibleEn gg:PC , gg:PlayStation4 , gg:XboxOne ;
+    gg:perteneceASaga gg:SagaDarkSouls .
+
+gg:Sekiro a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Sekiro: Shadows Die Twice" ;
+    gg:fechaLanzamiento "2019-03-22"^^xsd:date ;
+    gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:FromSoftware ;
+    gg:tieneGenero gg:AccionAventura ;
+    gg:disponibleEn gg:PC , gg:PlayStation4 , gg:XboxOne ;
+    gg:ganoPremio gg:TGA_GOTY_2019 .
+
+gg:ZeldaBreathOfTheWild a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "The Legend of Zelda: Breath of the Wild" ;
+    gg:fechaLanzamiento "2017-03-03"^^xsd:date ;
+    gg:clasificacionEdad "E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:NintendoEPD ;
+    gg:tieneGenero gg:AccionAventura , gg:MundoAbierto ;
+    gg:disponibleEn gg:NintendoSwitch , gg:WiiU ;
+    gg:perteneceASaga gg:SagaZelda ;
+    gg:ganoPremio gg:TGA_GOTY_2017 .
+
+gg:HollowKnight a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Hollow Knight" ;
+    gg:fechaLanzamiento "2017-02-24"^^xsd:date ;
+    gg:clasificacionEdad "E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:TeamCherry ;
+    gg:tieneGenero gg:Metroidvania ;
+    gg:disponibleEn gg:PC , gg:NintendoSwitch , gg:PlayStation4 , gg:XboxOne ;
+    gg:perteneceASaga gg:SagaHollowKnight .
+
+# ---------- Jugadores ----------
+gg:Jugador_ana a owl:NamedIndividual , gg:Jugador ;
+    gg:nombreUsuario "ana_gamer" ; gg:edad 22 ; gg:pais "Perú" ;
+    gg:haJugado gg:EldenRing , gg:HollowKnight ;
+    gg:escribe gg:Resena_001 , gg:Resena_002 .
+
+gg:Jugador_luis a owl:NamedIndividual , gg:Jugador ;
+    gg:nombreUsuario "luis_pe" ; gg:edad 19 ; gg:pais "Perú" ;
+    gg:haJugado gg:ZeldaBreathOfTheWild , gg:DarkSoulsIII ;
+    gg:escribe gg:Resena_003 .
+
+# ---------- Reseñas ----------
+gg:Resena_001 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:EldenRing ; gg:puntuacion 5 ;
+    gg:comentario "Mundo abierto enorme y jefes memorables." ;
+    gg:fecha "2026-11-10"^^xsd:date .
+
+gg:Resena_002 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:HollowKnight ; gg:puntuacion 4 ;
+    gg:comentario "Difícil pero muy bonito, gran exploración." ;
+    gg:fecha "2026-11-12"^^xsd:date .
+
+gg:Resena_003 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:ZeldaBreathOfTheWild ; gg:puntuacion 5 ;
+    gg:comentario "La libertad para explorar es increíble." ;
+    gg:fecha "2026-11-15"^^xsd:date .
+
+###############################################################################
+#  5. AMPLIACIÓN DEL CONJUNTO DE DATOS (proyecto final)
+###############################################################################
+
+# ---------- Desarrolladoras nuevas ----------
+gg:SantaMonicaStudio a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Santa Monica Studio" ; gg:pais "Estados Unidos" ; gg:anioFundacion 1999 .
+gg:CDProjektRed a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "CD Projekt Red" ; gg:pais "Polonia" ; gg:anioFundacion 2002 .
+gg:LarianStudios a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Larian Studios" ; gg:pais "Bélgica" ; gg:anioFundacion 1996 .
+gg:SupergiantGames a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Supergiant Games" ; gg:pais "Estados Unidos" ; gg:anioFundacion 2009 .
+gg:TeamAsobi a owl:NamedIndividual , gg:Desarrolladora ;
+    gg:nombre "Team Asobi" ; gg:pais "Japón" .
+
+# ---------- Géneros nuevos ----------
+gg:RolPorTurnos a owl:NamedIndividual , gg:Genero ; gg:nombre "Rol por turnos" ; gg:esSubgeneroDe gg:Rol .
+gg:Plataformas a owl:NamedIndividual , gg:Genero ; gg:nombre "Plataformas" ; gg:esSubgeneroDe gg:Accion .
+gg:Roguelike a owl:NamedIndividual , gg:Genero ; gg:nombre "Roguelike" .
+
+# ---------- Plataformas nuevas ----------
+gg:PlayStation3 a owl:NamedIndividual , gg:Consola ; gg:nombre "PlayStation 3" ; gg:fabricante "Sony" ; gg:anioLanzamiento 2006 .
+gg:Xbox360 a owl:NamedIndividual , gg:Consola ; gg:nombre "Xbox 360" ; gg:fabricante "Microsoft" ; gg:anioLanzamiento 2005 .
+
+# ---------- Sagas nuevas ----------
+gg:SagaGodOfWar a owl:NamedIndividual , gg:Saga ; gg:nombre "God of War" .
+gg:SagaTheWitcher a owl:NamedIndividual , gg:Saga ; gg:nombre "The Witcher" .
+gg:SagaBaldursGate a owl:NamedIndividual , gg:Saga ; gg:nombre "Baldur's Gate" .
+gg:SagaSuperMario a owl:NamedIndividual , gg:Saga ; gg:nombre "Super Mario" .
+
+# ---------- Premios nuevos ----------
+gg:TGA_GOTY_2015 a owl:NamedIndividual , gg:Premio ; gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2015 .
+gg:TGA_GOTY_2018 a owl:NamedIndividual , gg:Premio ; gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2018 .
+gg:TGA_GOTY_2023 a owl:NamedIndividual , gg:Premio ; gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2023 .
+gg:TGA_GOTY_2024 a owl:NamedIndividual , gg:Premio ; gg:nombre "The Game Awards" ; gg:categoria "Juego del año" ; gg:anio 2024 .
+
+# ---------- Videojuegos nuevos ----------
+gg:DarkSouls a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Dark Souls" ; gg:fechaLanzamiento "2011-09-22"^^xsd:date ; gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" , "Multijugador en línea" ;
+    gg:desarrolladoPor gg:FromSoftware ; gg:tieneGenero gg:RolDeAccion ;
+    gg:disponibleEn gg:PlayStation3 , gg:Xbox360 , gg:PC ;
+    gg:perteneceASaga gg:SagaDarkSouls .
+
+gg:Bloodborne a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Bloodborne" ; gg:fechaLanzamiento "2015-03-24"^^xsd:date ; gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" , "Multijugador en línea" ;
+    gg:desarrolladoPor gg:FromSoftware ; gg:tieneGenero gg:RolDeAccion ;
+    gg:disponibleEn gg:PlayStation4 .
+
+gg:GodOfWar2018 a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "God of War" ; gg:fechaLanzamiento "2018-04-20"^^xsd:date ; gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:SantaMonicaStudio ; gg:tieneGenero gg:AccionAventura ;
+    gg:disponibleEn gg:PlayStation4 , gg:PC ;
+    gg:perteneceASaga gg:SagaGodOfWar ; gg:ganoPremio gg:TGA_GOTY_2018 .
+
+gg:Witcher3 a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "The Witcher 3: Wild Hunt" ; gg:fechaLanzamiento "2015-05-19"^^xsd:date ; gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:CDProjektRed ; gg:tieneGenero gg:RolDeAccion , gg:MundoAbierto ;
+    gg:disponibleEn gg:PC , gg:PlayStation4 , gg:XboxOne , gg:NintendoSwitch , gg:PlayStation5 , gg:XboxSeriesXS ;
+    gg:perteneceASaga gg:SagaTheWitcher ; gg:ganoPremio gg:TGA_GOTY_2015 .
+
+gg:BaldursGate3 a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Baldur's Gate 3" ; gg:fechaLanzamiento "2023-08-03"^^xsd:date ; gg:clasificacionEdad "M" ;
+    gg:modoJuego "Un jugador" , "Cooperativo en línea" ;
+    gg:desarrolladoPor gg:LarianStudios ; gg:tieneGenero gg:RolPorTurnos ;
+    gg:disponibleEn gg:PC , gg:PlayStation5 , gg:XboxSeriesXS ;
+    gg:perteneceASaga gg:SagaBaldursGate ; gg:ganoPremio gg:TGA_GOTY_2023 .
+
+gg:SuperMarioOdyssey a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Super Mario Odyssey" ; gg:fechaLanzamiento "2017-10-27"^^xsd:date ; gg:clasificacionEdad "E10+" ;
+    gg:modoJuego "Un jugador" , "Cooperativo local" ;
+    gg:desarrolladoPor gg:NintendoEPD ; gg:tieneGenero gg:Plataformas ;
+    gg:disponibleEn gg:NintendoSwitch ;
+    gg:perteneceASaga gg:SagaSuperMario .
+
+gg:ZeldaTearsOfTheKingdom a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "The Legend of Zelda: Tears of the Kingdom" ; gg:fechaLanzamiento "2023-05-12"^^xsd:date ; gg:clasificacionEdad "E10+" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:NintendoEPD ; gg:tieneGenero gg:AccionAventura , gg:MundoAbierto ;
+    gg:disponibleEn gg:NintendoSwitch ;
+    gg:perteneceASaga gg:SagaZelda .
+
+gg:Hades a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Hades" ; gg:fechaLanzamiento "2020-09-17"^^xsd:date ; gg:clasificacionEdad "T" ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:SupergiantGames ; gg:tieneGenero gg:Roguelike , gg:Accion ;
+    gg:disponibleEn gg:PC , gg:NintendoSwitch , gg:PlayStation4 , gg:PlayStation5 , gg:XboxOne , gg:XboxSeriesXS .
+
+gg:AstroBot a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo "Astro Bot" ; gg:fechaLanzamiento "2024-09-06"^^xsd:date ;
+    gg:modoJuego "Un jugador" ;
+    gg:desarrolladoPor gg:TeamAsobi ; gg:tieneGenero gg:Plataformas ;
+    gg:disponibleEn gg:PlayStation5 ;
+    gg:ganoPremio gg:TGA_GOTY_2024 .
+
+# ---------- Jugadores y reseñas nuevos ----------
+gg:Jugador_sofia a owl:NamedIndividual , gg:Jugador ;
+    gg:nombreUsuario "sofi_rpg" ; gg:edad 24 ; gg:pais "Perú" ;
+    gg:haJugado gg:BaldursGate3 , gg:Witcher3 , gg:EldenRing ;
+    gg:escribe gg:Resena_004 , gg:Resena_005 , gg:Resena_006 .
+
+gg:Jugador_diego a owl:NamedIndividual , gg:Jugador ;
+    gg:nombreUsuario "diego_plat" ; gg:edad 17 ; gg:pais "Chile" ;
+    gg:haJugado gg:SuperMarioOdyssey , gg:AstroBot , gg:Hades ;
+    gg:escribe gg:Resena_007 , gg:Resena_008 , gg:Resena_009 .
+
+gg:Resena_004 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:BaldursGate3 ; gg:puntuacion 5 ;
+    gg:comentario "Cada decisión cambia la historia." ; gg:fecha "2026-11-18"^^xsd:date .
+gg:Resena_005 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:Witcher3 ; gg:puntuacion 5 ;
+    gg:comentario "Las misiones secundarias son de otro nivel." ; gg:fecha "2026-11-19"^^xsd:date .
+gg:Resena_006 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:EldenRing ; gg:puntuacion 4 ;
+    gg:comentario "Muy bueno, aunque a veces frustrante." ; gg:fecha "2026-11-20"^^xsd:date .
+gg:Resena_007 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:SuperMarioOdyssey ; gg:puntuacion 5 ;
+    gg:comentario "Divertido de principio a fin." ; gg:fecha "2026-11-21"^^xsd:date .
+gg:Resena_008 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:AstroBot ; gg:puntuacion 5 ;
+    gg:comentario "Creativo en cada nivel." ; gg:fecha "2026-11-22"^^xsd:date .
+gg:Resena_009 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:Hades ; gg:puntuacion 4 ;
+    gg:comentario "Adictivo, cada partida es distinta." ; gg:fecha "2026-11-23"^^xsd:date .

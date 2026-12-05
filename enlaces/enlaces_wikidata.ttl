@@ -1,0 +1,79 @@
+# Enlaces owl:sameAs generados por src/generar_enlaces.py (no se escriben a mano).
+# Reglas: ver la documentación de src/gamegraph/enlaces.py
+
+@prefix gg: <http://gamegraph.org/ontologia#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+
+gg:AccionAventura owl:sameAs wd:Q343568 .
+
+gg:AstroBot owl:sameAs wd:Q126199700 .
+
+gg:BaldursGate3 owl:sameAs wd:Q64441774 .
+
+gg:Bloodborne owl:sameAs wd:Q17154554 .
+
+gg:CDProjektRed owl:sameAs wd:Q1172164 .
+
+gg:DarkSouls owl:sameAs wd:Q1166232 .
+
+gg:DarkSoulsIII owl:sameAs wd:Q20112508 .
+
+gg:EldenRing owl:sameAs wd:Q64826862 .
+
+gg:FromSoftware owl:sameAs wd:Q2414469 .
+
+gg:GodOfWar2018 owl:sameAs wd:Q18345138 .
+
+gg:Hades owl:sameAs wd:Q59756366 .
+
+gg:HollowKnight owl:sameAs wd:Q29300592 .
+
+gg:LarianStudios owl:sameAs wd:Q4042609 .
+
+gg:Metroidvania owl:sameAs wd:Q19643088 .
+
+gg:NintendoEPD owl:sameAs wd:Q20972825 .
+
+gg:NintendoSwitch owl:sameAs wd:Q19610114 .
+
+gg:PC owl:sameAs wd:Q1406 .
+
+gg:Plataformas owl:sameAs wd:Q828322 .
+
+gg:PlayStation3 owl:sameAs wd:Q10683 .
+
+gg:PlayStation4 owl:sameAs wd:Q5014725 .
+
+gg:PlayStation5 owl:sameAs wd:Q63184502 .
+
+gg:Roguelike owl:sameAs wd:Q1143132 .
+
+gg:Rol owl:sameAs wd:Q744038 .
+
+gg:RolDeAccion owl:sameAs wd:Q1422746 .
+
+gg:SantaMonicaStudio owl:sameAs wd:Q656710 .
+
+gg:Sekiro owl:sameAs wd:Q54906424 .
+
+gg:SupergiantGames owl:sameAs wd:Q7643396 .
+
+gg:TeamAsobi owl:sameAs wd:Q107198400 .
+
+gg:TeamCherry owl:sameAs wd:Q29326164 .
+
+gg:WiiU owl:sameAs wd:Q56942 .
+
+gg:Witcher3 owl:sameAs wd:Q4267401 .
+
+gg:Xbox360 owl:sameAs wd:Q48263 .
+
+gg:XboxOne owl:sameAs wd:Q13361286 .
+
+gg:XboxSeriesXS owl:sameAs wd:Q98973368 .
+
+gg:ZeldaBreathOfTheWild owl:sameAs wd:Q17185964 .
+
+gg:ZeldaTearsOfTheKingdom owl:sameAs wd:Q64577191 .
+

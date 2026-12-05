@@ -1,0 +1,92 @@
+###############################################################################
+#  GameGraph – Alineación de esquemas (Schema Alignment)
+#  Correspondencias entre la ontología GameGraph (gg:) y dos vocabularios
+#  externos: schema.org (schema:) y las propiedades de Wikidata (wdt:).
+#
+#  Criterio usado:
+#   - owl:equivalentClass / owl:equivalentProperty SOLO cuando los dos términos
+#     significan exactamente lo mismo, es decir, cuando tienen exactamente los
+#     mismos elementos o pares de valores (misma extensión).
+#   - rdfs:subClassOf / rdfs:subPropertyOf cuando el término externo es MÁS
+#     GENERAL (abarca más cosas que solo videojuegos). Declarar equivalencia
+#     en esos casos sería un error: el razonador concluiría, por ejemplo, que
+#     cualquier software con desarrollador en Wikidata es un gg:Videojuego.
+###############################################################################
+
+@prefix gg:     <http://gamegraph.org/ontologia#> .
+@prefix schema: <https://schema.org/> .
+@prefix wdt:    <http://www.wikidata.org/prop/direct/> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://gamegraph.org/alineacion>
+    a owl:Ontology ;
+    rdfs:comment "Correspondencias de GameGraph con schema.org y Wikidata. Se usa junto con datos/gamegraph.ttl."@es .
+
+# Los términos externos se declaran para que Protégé los reconozca.
+schema:VideoGame        a owl:Class .
+schema:VideoGameSeries  a owl:Class .
+schema:Review           a owl:Class .
+schema:Person           a owl:Class .
+schema:Organization     a owl:Class .
+schema:gamePlatform     a owl:ObjectProperty .
+schema:itemReviewed     a owl:ObjectProperty .
+schema:name             a owl:DatatypeProperty .
+schema:reviewBody       a owl:DatatypeProperty .
+wdt:P178 a owl:ObjectProperty ; rdfs:label "developer"@en .
+wdt:P400 a owl:ObjectProperty ; rdfs:label "platform"@en .
+wdt:P136 a owl:ObjectProperty ; rdfs:label "genre"@en .
+wdt:P179 a owl:ObjectProperty ; rdfs:label "part of the series"@en .
+wdt:P166 a owl:ObjectProperty ; rdfs:label "award received"@en .
+wdt:P577 a owl:DatatypeProperty ; rdfs:label "publication date"@en .
+
+###############################################################################
+#  A. EQUIVALENCIAS (mismo significado exacto)
+###############################################################################
+
+# A1. schema:VideoGame se define como "un juego electrónico que implica
+#     interacción humana con una interfaz para generar respuesta visual en un
+#     dispositivo". Es exactamente nuestro concepto de Videojuego.
+gg:Videojuego owl:equivalentClass schema:VideoGame .
+
+# A2. schema:VideoGameSeries se define como "una serie de videojuegos".
+#     Nuestra clase Saga representa exactamente eso (Dark Souls, Zelda...).
+gg:Saga owl:equivalentClass schema:VideoGameSeries .
+
+# A3. schema:gamePlatform es una propiedad PROPIA de los videojuegos:
+#     "los sistemas electrónicos usados para jugar videojuegos". Relaciona un
+#     juego con la plataforma donde se juega, igual que gg:disponibleEn.
+gg:disponibleEn owl:equivalentProperty schema:gamePlatform .
+
+###############################################################################
+#  B. CORRESPONDENCIAS PARCIALES (el término externo es más general)
+###############################################################################
+
+# Clases
+gg:Resena        rdfs:subClassOf schema:Review .       # schema:Review = reseña de cualquier cosa (libros, productos...)
+gg:Jugador       rdfs:subClassOf schema:Person .       # todo jugador es persona, no toda persona es jugador
+gg:Desarrolladora rdfs:subClassOf schema:Organization . # toda desarrolladora es organización, no al revés
+
+# Propiedades con schema.org
+gg:titulo     rdfs:subPropertyOf schema:name .          # el título es el nombre de un juego; name sirve para cualquier cosa
+gg:evalua     rdfs:subPropertyOf schema:itemReviewed .  # itemReviewed admite cualquier objeto reseñado
+gg:comentario rdfs:subPropertyOf schema:reviewBody .    # reviewBody aplica a cualquier tipo de reseña
+
+# Propiedades con Wikidata: en Wikidata se usan también para películas,
+# libros, software, personas, etc., por eso son más generales que las nuestras.
+gg:desarrolladoPor   rdfs:subPropertyOf wdt:P178 .  # developer: también para software en general
+gg:disponibleEn      rdfs:subPropertyOf wdt:P400 .  # platform: también para software en general
+gg:tieneGenero       rdfs:subPropertyOf wdt:P136 .  # genre: también para libros, películas, música
+gg:perteneceASaga    rdfs:subPropertyOf wdt:P179 .  # part of the series: cualquier serie
+gg:ganoPremio        rdfs:subPropertyOf wdt:P166 .  # award received: también personas y organizaciones
+gg:fechaLanzamiento  rdfs:subPropertyOf wdt:P577 .  # P577 guarda varias fechas (por región); la nuestra es la primera
+
+###############################################################################
+#  C. SIN CORRESPONDENCIA (justificado en el informe)
+#   - gg:Plataforma: schema.org no tiene una clase "plataforma"; solo la
+#     propiedad gamePlatform cuyo valor puede ser texto, URL o Thing.
+#   - gg:Premio: schema:award es un texto, no una clase; en GameGraph un premio
+#     es un recurso con nombre, categoría y año.
+#   - gg:puntuacion: schema:reviewRating apunta a un objeto schema:Rating, no a
+#     un número; no es equivalente a nuestro valor entero de 1 a 5.
+###############################################################################

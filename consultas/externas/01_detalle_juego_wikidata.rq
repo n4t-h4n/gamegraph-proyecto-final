@@ -1,0 +1,12 @@
+# Titulo: Detalle de un videojuego en Wikidata (endpoint externo)
+# Proposito: Traer de Wikidata los datos que GameGraph no tiene: imagen, distribuidoras, premios y artículo de Wikipedia. El QID se obtiene del enlace owl:sameAs del juego.
+# Endpoint: https://query.wikidata.org/sparql
+# Parametro: Q64826862 = Elden Ring
+SELECT ?imagen ?distribuidoraLabel ?premioLabel ?articulo WHERE {
+  OPTIONAL { wd:Q64826862 wdt:P18 ?imagen . }
+  OPTIONAL { wd:Q64826862 wdt:P123 ?distribuidora . }
+  OPTIONAL { wd:Q64826862 wdt:P166 ?premio . }
+  OPTIONAL { ?articulo schema:about wd:Q64826862 ;
+                       schema:isPartOf <https://es.wikipedia.org/> . }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en,mul". }
+}

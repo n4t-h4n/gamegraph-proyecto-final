@@ -1,0 +1,1351 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns="http://gamegraph.org/ontologia#"
+     xml:base="http://gamegraph.org/ontologia"
+     xmlns:gg="http://gamegraph.org/ontologia#"
+     xmlns:dc1="http://purl.org/dc/terms/"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#">
+    <owl:Ontology rdf:about="http://gamegraph.org/ontologia">
+        <dc1:creator>Marcelo Vieri Silva Cabrera</dc1:creator>
+        <rdfs:comment xml:lang="es">Ontología para representar videojuegos, sus desarrolladoras, géneros, plataformas, sagas, premios y las reseñas de los jugadores.</rdfs:comment>
+        <rdfs:label xml:lang="es">GameGraph</rdfs:label>
+        <owl:versionInfo>1.0 (Proyecto final)</owl:versionInfo>
+    </owl:Ontology>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Annotation properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://purl.org/dc/terms/creator -->
+
+    <owl:AnnotationProperty rdf:about="http://purl.org/dc/terms/creator"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Datatypes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://www.w3.org/2001/XMLSchema#date -->
+
+    <rdfs:Datatype rdf:about="http://www.w3.org/2001/XMLSchema#date"/>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Object Properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://gamegraph.org/ontologia#desarrolla -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#desarrolla">
+        <owl:inverseOf rdf:resource="http://gamegraph.org/ontologia#desarrolladoPor"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:label xml:lang="es">desarrolla</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#desarrolladoPor -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#desarrolladoPor">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <rdfs:label xml:lang="es">desarrollado por</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#disponibleEn -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#disponibleEn">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+        <rdfs:label xml:lang="es">disponible en</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#esSubgeneroDe -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#esSubgeneroDe">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#TransitiveProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <rdfs:label xml:lang="es">es subgénero de</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#escribe -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#escribe">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#InverseFunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <rdfs:label xml:lang="es">escribe</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#evalua -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#evalua">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:label xml:lang="es">evalúa</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#ganoPremio -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#ganoPremio">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <rdfs:label xml:lang="es">ganó premio</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#haJugado -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#haJugado">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:label xml:lang="es">ha jugado</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#perteneceASaga -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#perteneceASaga">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <rdfs:label xml:lang="es">pertenece a saga</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#tieneGenero -->
+
+    <owl:ObjectProperty rdf:about="http://gamegraph.org/ontologia#tieneGenero">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <rdfs:label xml:lang="es">tiene género</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Data properties
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://gamegraph.org/ontologia#anio -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#anio">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">año</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#anioFundacion -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#anioFundacion">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">año de fundación</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#anioLanzamiento -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#anioLanzamiento">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">año de lanzamiento</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#categoria -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#categoria">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">categoría</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#clasificacionEdad -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#clasificacionEdad">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">clasificación por edad (ESRB)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#comentario -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#comentario">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">comentario</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#edad -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#edad">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">edad</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#fabricante -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#fabricante">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">fabricante</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#fecha -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#fecha">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:label xml:lang="es">fecha de la reseña</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#fechaLanzamiento -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#fechaLanzamiento">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#date"/>
+        <rdfs:comment xml:lang="es">Primera fecha de lanzamiento mundial.</rdfs:comment>
+        <rdfs:label xml:lang="es">fecha de lanzamiento</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#modoJuego -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#modoJuego">
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">modo de juego</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#nombre -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#nombre">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:comment xml:lang="es">Nombre de una desarrolladora, género, plataforma, saga o premio.</rdfs:comment>
+        <rdfs:label xml:lang="es">nombre</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#nombreUsuario -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#nombreUsuario">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">nombre de usuario</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#pais -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#pais">
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">país</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#puntuacion -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#puntuacion">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <rdfs:label xml:lang="es">puntuación (1 a 5)</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#titulo -->
+
+    <owl:DatatypeProperty rdf:about="http://gamegraph.org/ontologia#titulo">
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#FunctionalProperty"/>
+        <rdfs:domain rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+        <rdfs:label xml:lang="es">título</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Classes
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Computadora -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Computadora">
+        <rdfs:subClassOf rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+        <owl:disjointWith rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <rdfs:comment xml:lang="es">Plataforma de propósito general, como un PC.</rdfs:comment>
+        <rdfs:label xml:lang="es">Computadora</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Consola -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Consola">
+        <rdfs:subClassOf rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+        <rdfs:comment xml:lang="es">Plataforma dedicada a videojuegos (doméstica, portátil o híbrida).</rdfs:comment>
+        <rdfs:label xml:lang="es">Consola</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Desarrolladora -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Desarrolladora">
+        <rdfs:comment xml:lang="es">Empresa o estudio que crea videojuegos.</rdfs:comment>
+        <rdfs:label xml:lang="es">Desarrolladora</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Genero -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Genero">
+        <rdfs:comment xml:lang="es">Categoría de juego (rol, acción, metroidvania...). Un género puede ser subgénero de otro.</rdfs:comment>
+        <rdfs:label xml:lang="es">Género</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Jugador -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Jugador">
+        <rdfs:comment xml:lang="es">Usuario de la aplicación que juega y reseña videojuegos.</rdfs:comment>
+        <rdfs:label xml:lang="es">Jugador</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Plataforma -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Plataforma">
+        <rdfs:comment xml:lang="es">Sistema en el que se puede ejecutar un videojuego.</rdfs:comment>
+        <rdfs:label xml:lang="es">Plataforma</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Premio -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Premio">
+        <rdfs:comment xml:lang="es">Reconocimiento otorgado a un videojuego en una edición concreta.</rdfs:comment>
+        <rdfs:label xml:lang="es">Premio</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Resena">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://gamegraph.org/ontologia#evalua"/>
+                <owl:qualifiedCardinality rdf:datatype="http://www.w3.org/2001/XMLSchema#nonNegativeInteger">1</owl:qualifiedCardinality>
+                <owl:onClass rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Opinión y calificación que un jugador da a un videojuego.</rdfs:comment>
+        <rdfs:label xml:lang="es">Reseña</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Saga -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Saga">
+        <rdfs:comment xml:lang="es">Serie o franquicia que agrupa varios videojuegos.</rdfs:comment>
+        <rdfs:label xml:lang="es">Saga</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Videojuego -->
+
+    <owl:Class rdf:about="http://gamegraph.org/ontologia#Videojuego">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://gamegraph.org/ontologia#desarrolladoPor"/>
+                <owl:someValuesFrom rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://gamegraph.org/ontologia#disponibleEn"/>
+                <owl:someValuesFrom rdf:resource="http://gamegraph.org/ontologia#Plataforma"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:comment xml:lang="es">Juego electrónico publicado. Es el concepto central del dominio.</rdfs:comment>
+        <rdfs:label xml:lang="es">Videojuego</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // Individuals
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Accion -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Accion">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <nombre>Acción</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#AccionAventura -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#AccionAventura">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <esSubgeneroDe rdf:resource="http://gamegraph.org/ontologia#Accion"/>
+        <nombre>Acción-aventura</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#AstroBot -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#AstroBot">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#TeamAsobi"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation5"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2024"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#Plataformas"/>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2024-09-06</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Astro Bot</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#BaldursGate3 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#BaldursGate3">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#LarianStudios"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation5"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxSeriesXS"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2023"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaBaldursGate"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolPorTurnos"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-08-03</fechaLanzamiento>
+        <modoJuego>Cooperativo en línea</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Baldur&apos;s Gate 3</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Bloodborne -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Bloodborne">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#FromSoftware"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolDeAccion"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2015-03-24</fechaLanzamiento>
+        <modoJuego>Multijugador en línea</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Bloodborne</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#CDProjektRed -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#CDProjektRed">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2002</anioFundacion>
+        <nombre>CD Projekt Red</nombre>
+        <pais>Polonia</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#DarkSouls -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#DarkSouls">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#FromSoftware"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation3"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#Xbox360"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaDarkSouls"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolDeAccion"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2011-09-22</fechaLanzamiento>
+        <modoJuego>Multijugador en línea</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Dark Souls</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#DarkSoulsIII -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#DarkSoulsIII">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#FromSoftware"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaDarkSouls"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolDeAccion"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2016-03-24</fechaLanzamiento>
+        <modoJuego>Multijugador en línea</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Dark Souls III</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#EldenRing -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#EldenRing">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#FromSoftware"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation5"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxSeriesXS"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2022"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#MundoAbierto"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolDeAccion"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2022-02-25</fechaLanzamiento>
+        <modoJuego>Multijugador en línea</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Elden Ring</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#FromSoftware -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#FromSoftware">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1986</anioFundacion>
+        <nombre>FromSoftware</nombre>
+        <pais>Japón</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#GodOfWar2018 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#GodOfWar2018">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#SantaMonicaStudio"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2018"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaGodOfWar"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#AccionAventura"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2018-04-20</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>God of War</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Hades -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Hades">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#SupergiantGames"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation5"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxSeriesXS"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#Accion"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#Roguelike"/>
+        <clasificacionEdad>T</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2020-09-17</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Hades</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#HollowKnight -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#HollowKnight">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#TeamCherry"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaHollowKnight"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#Metroidvania"/>
+        <clasificacionEdad>E10+</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-02-24</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Hollow Knight</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Jugador_ana -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Jugador_ana">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_001"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_002"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#EldenRing"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#HollowKnight"/>
+        <edad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">22</edad>
+        <nombreUsuario>ana_gamer</nombreUsuario>
+        <pais>Perú</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Jugador_diego -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Jugador_diego">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_007"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_008"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_009"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#AstroBot"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#Hades"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#SuperMarioOdyssey"/>
+        <edad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">17</edad>
+        <nombreUsuario>diego_plat</nombreUsuario>
+        <pais>Chile</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Jugador_luis -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Jugador_luis">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_003"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#DarkSoulsIII"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#ZeldaBreathOfTheWild"/>
+        <edad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">19</edad>
+        <nombreUsuario>luis_pe</nombreUsuario>
+        <pais>Perú</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Jugador_sofia -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Jugador_sofia">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Jugador"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_004"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_005"/>
+        <escribe rdf:resource="http://gamegraph.org/ontologia#Resena_006"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#BaldursGate3"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#EldenRing"/>
+        <haJugado rdf:resource="http://gamegraph.org/ontologia#Witcher3"/>
+        <edad rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">24</edad>
+        <nombreUsuario>sofi_rpg</nombreUsuario>
+        <pais>Perú</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#LarianStudios -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#LarianStudios">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1996</anioFundacion>
+        <nombre>Larian Studios</nombre>
+        <pais>Bélgica</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Metroidvania -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Metroidvania">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <esSubgeneroDe rdf:resource="http://gamegraph.org/ontologia#AccionAventura"/>
+        <nombre>Metroidvania</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#MundoAbierto -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#MundoAbierto">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <nombre>Mundo abierto</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#NintendoEPD -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#NintendoEPD">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</anioFundacion>
+        <nombre>Nintendo Entertainment Planning &amp; Development</nombre>
+        <pais>Japón</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#NintendoSwitch -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#NintendoSwitch">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</anioLanzamiento>
+        <fabricante>Nintendo</fabricante>
+        <nombre>Nintendo Switch</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#PC -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#PC">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Computadora"/>
+        <fabricante>Varios</fabricante>
+        <nombre>PC (Windows)</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Plataformas -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Plataformas">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <esSubgeneroDe rdf:resource="http://gamegraph.org/ontologia#Accion"/>
+        <nombre>Plataformas</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#PlayStation3 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#PlayStation3">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2006</anioLanzamiento>
+        <fabricante>Sony</fabricante>
+        <nombre>PlayStation 3</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#PlayStation4 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#PlayStation4">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</anioLanzamiento>
+        <fabricante>Sony</fabricante>
+        <nombre>PlayStation 4</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#PlayStation5 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#PlayStation5">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</anioLanzamiento>
+        <fabricante>Sony</fabricante>
+        <nombre>PlayStation 5</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_001 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_001">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#EldenRing"/>
+        <comentario>Mundo abierto enorme y jefes memorables.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-10</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_002 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_002">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#HollowKnight"/>
+        <comentario>Difícil pero muy bonito, gran exploración.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-12</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_003 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_003">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#ZeldaBreathOfTheWild"/>
+        <comentario>La libertad para explorar es increíble.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-15</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_004 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_004">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#BaldursGate3"/>
+        <comentario>Cada decisión cambia la historia.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-18</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_005 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_005">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#Witcher3"/>
+        <comentario>Las misiones secundarias son de otro nivel.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-19</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_006 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_006">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#EldenRing"/>
+        <comentario>Muy bueno, aunque a veces frustrante.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-20</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_007 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_007">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#SuperMarioOdyssey"/>
+        <comentario>Divertido de principio a fin.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-21</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_008 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_008">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#AstroBot"/>
+        <comentario>Creativo en cada nivel.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-22</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">5</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Resena_009 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Resena_009">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Resena"/>
+        <evalua rdf:resource="http://gamegraph.org/ontologia#Hades"/>
+        <comentario>Adictivo, cada partida es distinta.</comentario>
+        <fecha rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2026-11-23</fecha>
+        <puntuacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">4</puntuacion>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Roguelike -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Roguelike">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <nombre>Roguelike</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Rol -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Rol">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <nombre>Rol</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#RolDeAccion -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#RolDeAccion">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <esSubgeneroDe rdf:resource="http://gamegraph.org/ontologia#Rol"/>
+        <nombre>Rol de acción</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#RolPorTurnos -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#RolPorTurnos">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Genero"/>
+        <esSubgeneroDe rdf:resource="http://gamegraph.org/ontologia#Rol"/>
+        <nombre>Rol por turnos</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaBaldursGate -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaBaldursGate">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>Baldur&apos;s Gate</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaDarkSouls -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaDarkSouls">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>Dark Souls</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaGodOfWar -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaGodOfWar">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>God of War</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaHollowKnight -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaHollowKnight">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>Hollow Knight</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaSuperMario -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaSuperMario">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>Super Mario</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaTheWitcher -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaTheWitcher">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>The Witcher</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SagaZelda -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SagaZelda">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Saga"/>
+        <nombre>The Legend of Zelda</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SantaMonicaStudio -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SantaMonicaStudio">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1999</anioFundacion>
+        <nombre>Santa Monica Studio</nombre>
+        <pais>Estados Unidos</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Sekiro -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Sekiro">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#FromSoftware"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2019"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#AccionAventura"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2019-03-22</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Sekiro: Shadows Die Twice</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SuperMarioOdyssey -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SuperMarioOdyssey">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#NintendoEPD"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaSuperMario"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#Plataformas"/>
+        <clasificacionEdad>E10+</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-10-27</fechaLanzamiento>
+        <modoJuego>Cooperativo local</modoJuego>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>Super Mario Odyssey</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#SupergiantGames -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#SupergiantGames">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2009</anioFundacion>
+        <nombre>Supergiant Games</nombre>
+        <pais>Estados Unidos</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2015 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2015">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2015</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2017 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2017">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2017</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2018 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2018">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2018</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2019 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2019">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2019</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2022 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2022">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2022</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2023 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2023">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2023</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TGA_GOTY_2024 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TGA_GOTY_2024">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Premio"/>
+        <anio rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2024</anio>
+        <categoria>Juego del año</categoria>
+        <nombre>The Game Awards</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TeamAsobi -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TeamAsobi">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <nombre>Team Asobi</nombre>
+        <pais>Japón</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#TeamCherry -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#TeamCherry">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Desarrolladora"/>
+        <anioFundacion rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2014</anioFundacion>
+        <nombre>Team Cherry</nombre>
+        <pais>Australia</pais>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#WiiU -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#WiiU">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2012</anioLanzamiento>
+        <fabricante>Nintendo</fabricante>
+        <nombre>Wii U</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Witcher3 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Witcher3">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#CDProjektRed"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PC"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation4"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#PlayStation5"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxOne"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#XboxSeriesXS"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2015"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaTheWitcher"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#MundoAbierto"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#RolDeAccion"/>
+        <clasificacionEdad>M</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2015-05-19</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>The Witcher 3: Wild Hunt</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#Xbox360 -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#Xbox360">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2005</anioLanzamiento>
+        <fabricante>Microsoft</fabricante>
+        <nombre>Xbox 360</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#XboxOne -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#XboxOne">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2013</anioLanzamiento>
+        <fabricante>Microsoft</fabricante>
+        <nombre>Xbox One</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#XboxSeriesXS -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#XboxSeriesXS">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Consola"/>
+        <anioLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2020</anioLanzamiento>
+        <fabricante>Microsoft</fabricante>
+        <nombre>Xbox Series X/S</nombre>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#ZeldaBreathOfTheWild -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#ZeldaBreathOfTheWild">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#NintendoEPD"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#WiiU"/>
+        <ganoPremio rdf:resource="http://gamegraph.org/ontologia#TGA_GOTY_2017"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaZelda"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#AccionAventura"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#MundoAbierto"/>
+        <clasificacionEdad>E10+</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2017-03-03</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>The Legend of Zelda: Breath of the Wild</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- http://gamegraph.org/ontologia#ZeldaTearsOfTheKingdom -->
+
+    <owl:NamedIndividual rdf:about="http://gamegraph.org/ontologia#ZeldaTearsOfTheKingdom">
+        <rdf:type rdf:resource="http://gamegraph.org/ontologia#Videojuego"/>
+        <desarrolladoPor rdf:resource="http://gamegraph.org/ontologia#NintendoEPD"/>
+        <disponibleEn rdf:resource="http://gamegraph.org/ontologia#NintendoSwitch"/>
+        <perteneceASaga rdf:resource="http://gamegraph.org/ontologia#SagaZelda"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#AccionAventura"/>
+        <tieneGenero rdf:resource="http://gamegraph.org/ontologia#MundoAbierto"/>
+        <clasificacionEdad>E10+</clasificacionEdad>
+        <fechaLanzamiento rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2023-05-12</fechaLanzamiento>
+        <modoJuego>Un jugador</modoJuego>
+        <titulo>The Legend of Zelda: Tears of the Kingdom</titulo>
+    </owl:NamedIndividual>
+    
+
+
+    <!-- 
+    ///////////////////////////////////////////////////////////////////////////////////////
+    //
+    // General axioms
+    //
+    ///////////////////////////////////////////////////////////////////////////////////////
+     -->
+
+    <rdf:Description>
+        <rdf:type rdf:resource="http://www.w3.org/2002/07/owl#AllDisjointClasses"/>
+        <owl:members rdf:parseType="Collection">
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Desarrolladora"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Genero"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Jugador"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Plataforma"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Premio"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Resena"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Saga"/>
+            <rdf:Description rdf:about="http://gamegraph.org/ontologia#Videojuego"/>
+        </owl:members>
+    </rdf:Description>
+</rdf:RDF>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi -->
+

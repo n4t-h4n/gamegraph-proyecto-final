@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe técnico final – GameGraph</title>
+<style>
+  @page { size: A4; margin: 2cm 1.9cm; }
+  * { color: #000; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.45; margin: 0; background: #fff; }
+  h1 { font-size: 22pt; margin: 0 0 6px; }
+  h2 { font-size: 14pt; border-bottom: 2px solid #000; padding-bottom: 3px; margin: 24px 0 8px; page-break-after: avoid; }
+  h3 { font-size: 11pt; margin: 14px 0 5px; page-break-after: avoid; }
+  p { margin: 5px 0; text-align: justify; }
+  ul, ol { margin: 3px 0 7px; padding-left: 20px; }
+  li { margin: 2px 0; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9pt; page-break-inside: avoid; }
+  th, td { border: 1px solid #000; padding: 4px 6px; vertical-align: top; text-align: left; }
+  th { background: #000; color: #fff; }
+  table.res { font-size: 8.3pt; }
+  table.res td, table.res th { padding: 2px 5px; }
+  p.res { font-size: 9pt; margin-top: -4px; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 8.8pt; }
+  pre { font-family: Consolas, "Courier New", monospace; font-size: 8.2pt; border: 1px solid #000; padding: 7px 9px; white-space: pre-wrap; page-break-inside: avoid; margin: 6px 0 10px; line-height: 1.3; }
+  .cover { height: 25cm; display: flex; flex-direction: column; justify-content: center; text-align: center; page-break-after: always; }
+  .cover p { text-align: center; }
+  .cover table { width: 72%; margin: 0 auto; font-size: 11pt; }
+  .box { border: 1px solid #000; padding: 7px 11px; margin: 8px 0; page-break-inside: avoid; }
+  figure { margin: 10px 0 14px; text-align: center; page-break-inside: avoid; }
+  figure img { max-width: 100%; max-height: 11.5cm; border: 1px solid #000; filter: grayscale(100%); }
+  figure.s img { max-height: 9.5cm; }
+  figcaption { font-size: 8.8pt; font-style: italic; margin-top: 3px; }
+  .pb { page-break-before: always; }
+  .q { page-break-inside: avoid; border-left: 3px solid #000; padding-left: 10px; margin: 12px 0; }
+  .toc li { margin: 1px 0; }
+  .small { font-size: 9pt; }
+  a { color: #000; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================ 1. PORTADA -->
+<div class="cover">
+  <p style="font-size:12pt;">Universidad La Salle – Facultad de Ingeniería y Arquitectura<br>Carrera Profesional de Ingeniería de Software</p>
+  <p style="font-size:12pt; margin:18px 0 30px;">Web Semántica y Ontologías – Octavo semestre</p>
+  <p style="font-size:13pt; margin-bottom:4px;">EXAMEN FINAL – INFORME TÉCNICO DEL PROYECTO</p>
+  <h1 style="font-size:30pt;">GameGraph</h1>
+  <p style="font-size:14pt; margin-bottom:36px;">Explorador semántico de videojuegos con ontologías, RDF, SPARQL<br>e integración con Wikidata</p>
+  <table>
+    <tr><th colspan="2">Datos de la entrega</th></tr>
+    <tr><td style="width:30%">Integrante</td><td><b>Marcelo Vieri Silva Cabrera</b></td></tr>
+    <tr><td>Docente</td><td>Josue Miguel Flores Parra</td></tr>
+    <tr><td>Repositorio</td><td class="small">{{REPO}}</td></tr>
+    <tr><td>Avances previos</td><td class="small">https://github.com/n4t-h4n/gamegraph-web-semantica</td></tr>
+    <tr><td>Fecha</td><td>Diciembre de 2026</td></tr>
+  </table>
+</div>
+
+<h2>Contenido</h2>
+<ol class="toc">
+  <li>Portada</li><li>Introducción</li><li>Descripción del problema</li><li>Objetivo general y objetivos específicos</li>
+  <li>Alcance del proyecto</li><li>Diseño de la solución y arquitectura</li><li>Diseño e implementación de la ontología</li>
+  <li>Representación de datos mediante RDF</li><li>Alineación de esquemas y vinculación de datos</li><li>Consultas SPARQL implementadas</li>
+  <li>Integración de la fuente externa</li><li>Descripción y funcionamiento de la aplicación</li><li>Pruebas y resultados obtenidos</li>
+  <li>Conclusiones</li><li>Referencias bibliográficas</li>
+</ol>
+<div class="box small"><b>Relación con los avances.</b> Este informe integra y amplía los dos avances entregados: la propuesta inicial (definición del dominio, objetivos y modelo conceptual) y el Avance 2 (ontología en Protégé, Turtle, pruebas con RDFLib y enlaces con Wikidata). Mejoras respecto del Avance 2: el conjunto de datos pasó de 5 a 14 videojuegos y de 32 a 67 individuos; la generación de enlaces ahora también vincula plataformas y géneros; las consultas se guardan como archivos <code>.rq</code>; y se construyó la aplicación web que integra todo, con consultas en vivo a Wikidata.</div>
+
+<!-- ============================================================ 2 -->
+<h2>2. Introducción</h2>
+<p>La Web Semántica propone publicar los datos de forma que su significado sea explícito y comprensible para las máquinas. Para eso usa recursos identificados con URIs, relaciones descritas con RDF, vocabularios y ontologías (RDFS, OWL) que fijan el significado de clases y propiedades, y el lenguaje SPARQL para consultar esos datos. Con estas tecnologías se pueden integrar fuentes distintas sin copiar ni transformar todo a un formato común: basta con enlazar los recursos que representan la misma cosa.</p>
+<p><b>GameGraph</b> aplica estas ideas al dominio de los videojuegos. El proyecto modela juegos, desarrolladoras, géneros, plataformas, sagas, premios, jugadores y reseñas en una ontología OWL construida en Protégé. Representa los datos en RDF/Turtle y los consulta con SPARQL desde Python (RDFLib). Además los enlaza con <b>Wikidata</b>, una base de conocimiento abierta que publica sus datos como Linked Data. El resultado es una aplicación web en Streamlit que permite buscar, recomendar e importar juegos, y ver en una sola pantalla lo que dicen los datos propios y la fuente externa.</p>
+
+<!-- ============================================================ 3 -->
+<h2>3. Descripción del problema</h2>
+<p>La información sobre videojuegos está repartida en muchas fuentes. Las tiendas digitales muestran plataformas y precios; las enciclopedias guardan la desarrolladora, la saga, la fecha y los premios; y los sitios de reseñas reúnen opiniones. Cada fuente usa su propio formato y vocabulario, y ninguna relaciona todos los datos entre sí. Por eso, preguntas que para una persona son naturales no se pueden responder en un solo lugar:</p>
+<ul>
+  <li>«¿Qué juegos de acción, incluidos sus subgéneros como metroidvania o plataformas, hay en Nintendo Switch?»</li>
+  <li>«Me gustó Elden Ring: ¿qué otros juegos se le parecen por saga, desarrolladora o género?»</li>
+  <li>«¿Qué dice Wikidata de este juego que mi catálogo no tiene, y en qué difieren las dos fuentes?»</li>
+</ul>
+<p>Una base de datos relacional o un buscador por palabras clave no resuelve bien estas preguntas. No entiende jerarquías (que «Metroidvania» es un tipo de «Acción»), no sabe que un recurso propio y uno externo son <i>la misma entidad</i>, y obliga a escribir transformaciones a mano para cada fuente nueva. Este problema justifica representar el conocimiento con una ontología, consultarlo con SPARQL e integrar la fuente externa mediante enlaces RDF.</p>
+
+<!-- ============================================================ 4 -->
+<h2>4. Objetivo general y objetivos específicos</h2>
+<div class="box"><b>Objetivo general.</b> Diseñar e implementar una aplicación que use una ontología de videojuegos y tecnologías de Web Semántica (RDF, OWL, SPARQL) para representar, consultar e integrar información propia con datos de Wikidata, y que permita buscar, recomendar e importar videojuegos.</div>
+<p><b>Objetivos específicos</b></p>
+<ol>
+  <li>Identificar la necesidad de integrar información de videojuegos dispersa en varias fuentes.</li>
+  <li>Diseñar en Protégé una ontología OWL con clases, propiedades de objeto y de datos, restricciones e individuos del dominio.</li>
+  <li>Representar los datos en RDF/Turtle con URIs, tipos y relaciones coherentes con la ontología.</li>
+  <li>Implementar al menos cuatro consultas SPARQL útiles para el problema; se implementaron ocho.</li>
+  <li>Alinear la ontología con schema.org y Wikidata, y generar enlaces <code>owl:sameAs</code> justificados.</li>
+  <li>Consumir el endpoint SPARQL y la API REST de Wikidata, y usar sus datos dentro de la solución.</li>
+  <li>Desarrollar una aplicación web que muestre la consulta de datos, los resultados SPARQL y la integración con la fuente externa.</li>
+</ol>
+
+<!-- ============================================================ 5 -->
+<h2>5. Alcance del proyecto</h2>
+<table>
+  <tr><th style="width:50%">Incluido</th><th>Fuera del alcance</th></tr>
+  <tr><td>
+    <ul style="margin:0">
+      <li>Ontología OWL con 10 clases, 10 propiedades de objeto y 16 de datos.</li>
+      <li>67 individuos: 14 videojuegos con datos reales y verificados.</li>
+      <li>8 consultas SPARQL propias y 2 consultas al endpoint de Wikidata.</li>
+      <li>Alineación con schema.org y Wikidata; 36 enlaces <code>owl:sameAs</code> generados automáticamente.</li>
+      <li>Aplicación web local (Streamlit) con búsqueda, ficha integrada, recomendaciones, editor SPARQL e importación desde Wikidata.</li>
+      <li>Razonamiento OWL-RL (owlrl) y HermiT (en Protégé).</li>
+    </ul></td><td>
+    <ul style="margin:0">
+      <li>Venta o descarga de videojuegos; precios en tiempo real.</li>
+      <li>Cuentas de usuario con contraseña y seguridad avanzada.</li>
+      <li>Despliegue en internet (la aplicación se ejecuta localmente).</li>
+      <li>Recomendaciones con aprendizaje automático: las recomendaciones se basan en relaciones del grafo.</li>
+      <li>Cubrir el catálogo completo de videojuegos: se trabaja con una muestra, ampliable con el importador.</li>
+    </ul></td></tr>
+</table>
+
+<!-- ============================================================ 6 -->
+<h2>6. Diseño de la solución y arquitectura</h2>
+<p>La solución tiene tres capas. La de <b>presentación</b> es la aplicación Streamlit (<code>app.py</code>). La de <b>lógica</b> es el paquete <code>gamegraph</code>, que carga el grafo, ejecuta SPARQL con RDFLib, razona con owlrl y consulta Wikidata con <code>requests</code>. La de <b>datos</b> son los archivos RDF/Turtle (ontología, datos, alineación y enlaces), más la fuente externa Wikidata. El archivo <code>.owl</code> es la misma ontología guardada en Protégé, que se usa para el diseño y para la verificación con HermiT.</p>
+<figure>
+<svg viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Arial">
+  <defs><marker id="arq" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <style>.ab{fill:#fff;stroke:#000;stroke-width:1.5}.ah{fill:#000}.ax{font-size:12px;text-anchor:middle}.atw{font-size:12px;text-anchor:middle;fill:#fff;font-weight:bold}.as{font-size:10px;text-anchor:middle}.al{stroke:#000;stroke-width:1.3;fill:none;marker-end:url(#arq)}.alb{font-size:9.5px;font-style:italic;text-anchor:middle}</style>
+  <text x="80" y="18" class="as" font-weight="bold">PRESENTACIÓN</text>
+  <text x="330" y="18" class="as" font-weight="bold">LÓGICA</text>
+  <text x="610" y="18" class="as" font-weight="bold">DATOS</text>
+  <rect class="ab" x="20" y="110" width="120" height="70"/><rect class="ah" x="20" y="110" width="120" height="22"/>
+  <text class="atw" x="80" y="125">Usuario</text><text class="as" x="80" y="150">Navegador web</text><text class="as" x="80" y="165">localhost:8501</text>
+  <rect class="ab" x="185" y="40" width="290" height="230"/><rect class="ah" x="185" y="40" width="290" height="22"/>
+  <text class="atw" x="330" y="55">Aplicación GameGraph (Python)</text>
+  <rect class="ab" x="200" y="75" width="260" height="40"/><text class="ax" x="330" y="92">app.py – Streamlit</text><text class="as" x="330" y="107">6 secciones de la interfaz</text>
+  <rect class="ab" x="200" y="128" width="125" height="58"/><text class="ax" x="262" y="146">grafo.py</text><text class="as" x="262" y="161">RDFLib: carga,</text><text class="as" x="262" y="174">SPARQL, importación</text>
+  <rect class="ab" x="335" y="128" width="125" height="58"/><text class="ax" x="397" y="146">wikidata.py</text><text class="as" x="397" y="161">requests: endpoint</text><text class="as" x="397" y="174">SPARQL y API REST</text>
+  <rect class="ab" x="200" y="198" width="125" height="58"/><text class="ax" x="262" y="216">enlaces.py</text><text class="as" x="262" y="231">genera owl:sameAs</text><text class="as" x="262" y="244">con reglas</text>
+  <rect class="ab" x="335" y="198" width="125" height="58"/><text class="ax" x="397" y="216">owlrl</text><text class="as" x="397" y="231">razonamiento</text><text class="as" x="397" y="244">OWL-RL</text>
+  <rect class="ab" x="530" y="40" width="170" height="130"/><rect class="ah" x="530" y="40" width="170" height="22"/>
+  <text class="atw" x="615" y="55">Archivos RDF (local)</text>
+  <text class="as" x="615" y="80">ontologia/gamegraph.owl</text><text class="as" x="615" y="97">datos/gamegraph.ttl</text>
+  <text class="as" x="615" y="114">datos/importados.ttl</text><text class="as" x="615" y="131">enlaces/alineacion_esquemas.ttl</text>
+  <text class="as" x="615" y="148">enlaces/enlaces_wikidata.ttl</text><text class="as" x="615" y="163">consultas/*.rq</text>
+  <rect class="ab" x="530" y="195" width="170" height="75"/><rect class="ah" x="530" y="195" width="170" height="22"/>
+  <text class="atw" x="615" y="210">Wikidata (externo)</text><text class="as" x="615" y="236">query.wikidata.org/sparql</text><text class="as" x="615" y="253">wikidata.org/w/api.php</text>
+  <line class="al" x1="140" y1="145" x2="198" y2="95"/><text class="alb" x="160" y="108">HTTP</text>
+  <line class="al" x1="462" y1="150" x2="528" y2="110"/><text class="alb" x="495" y="118">lee/escribe</text>
+  <line class="al" x1="462" y1="165" x2="528" y2="228"/><text class="alb" x="487" y="210">SPARQL</text>
+  <path class="al" d="M262,256 L262,290 L615,290 L615,272"/><text class="alb" x="440" y="285">API REST (candidatos para owl:sameAs)</text>
+</svg>
+<figcaption>Figura 1. Arquitectura de la solución.</figcaption></figure>
+<p><b>Flujo principal.</b> (1) El usuario elige una acción en la interfaz. (2) La aplicación construye una consulta SPARQL y la ejecuta sobre el grafo local, que es la unión de los cuatro archivos Turtle. (3) Si el recurso tiene un enlace <code>owl:sameAs</code> con Wikidata, obtiene su QID y consulta en vivo el endpoint de Wikidata. (4) Los valores externos (plataformas, géneros, desarrolladoras) se traducen a recursos propios mediante los mismos enlaces, para mostrar en qué coinciden y en qué difieren las fuentes. (5) Al importar un juego, sus datos se convierten a la ontología GameGraph y se guardan en <code>datos/importados.ttl</code>.</p>
+<table>
+  <tr><th style="width:26%">Herramienta</th><th>Uso</th></tr>
+  <tr><td>Protégé 5.6.9 + HermiT 1.4.3</td><td>Diseño de la ontología, verificación de consistencia, inferencias y consultas DL.</td></tr>
+  <tr><td>Python 3.14, RDFLib 7.6</td><td>Carga del grafo, consultas SPARQL, SPARQL Update, serialización.</td></tr>
+  <tr><td>owlrl 7.6</td><td>Razonamiento OWL-RL para aprovechar equivalencias, <code>sameAs</code> e inversas.</td></tr>
+  <tr><td>requests</td><td>Consumo del endpoint SPARQL y de la API REST de Wikidata.</td></tr>
+  <tr><td>Streamlit 1.57, pandas</td><td>Interfaz web y tablas de resultados.</td></tr>
+  <tr><td>Git y GitHub</td><td>Control de versiones y entrega del código.</td></tr>
+</table>
+
+<!-- ============================================================ 7 -->
+<h2>7. Diseño e implementación de la ontología</h2>
+<p>La ontología <b>GameGraph</b> (IRI <code>http://gamegraph.org/ontologia</code>, prefijo <code>gg:</code>) se construyó en Protégé y se guardó en RDF/XML (<code>ontologia/gamegraph.owl</code>). El razonador HermiT la declara <b>consistente</b>.</p>
+<figure>
+<svg viewBox="0 0 730 560" width="92%" xmlns="http://www.w3.org/2000/svg" font-family="Arial">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker>
+  <marker id="tri" viewBox="0 0 12 12" refX="12" refY="6" markerWidth="10" markerHeight="10" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#fff" stroke="#000"/></marker></defs>
+  <style>.c{fill:#fff;stroke:#000;stroke-width:1.5}.h{fill:#000}.t{fill:#fff;font-size:13px;font-weight:bold;text-anchor:middle}.at{fill:#000;font-size:10.5px}.l{stroke:#000;stroke-width:1.3;fill:none;marker-end:url(#a)}.sub{stroke:#000;stroke-width:1.2;fill:none;stroke-dasharray:4 3;marker-end:url(#tri)}.lb{fill:#000;font-size:10.5px;font-style:italic;text-anchor:middle}.lbg{fill:#fff}</style>
+  <rect class="c" x="20" y="20" width="170" height="92"/><rect class="h" x="20" y="20" width="170" height="24"/><text class="t" x="105" y="37">Desarrolladora</text>
+  <text class="at" x="30" y="62">nombre : string</text><text class="at" x="30" y="78">pais : string</text><text class="at" x="30" y="94">anioFundacion : integer</text>
+  <rect class="c" x="510" y="20" width="170" height="76"/><rect class="h" x="510" y="20" width="170" height="24"/><text class="t" x="595" y="37">Genero</text>
+  <text class="at" x="520" y="62">nombre : string</text><text class="at" x="520" y="78">(jerarquía transitiva)</text>
+  <rect class="c" x="20" y="210" width="150" height="76"/><rect class="h" x="20" y="210" width="150" height="24"/><text class="t" x="95" y="227">Saga</text>
+  <text class="at" x="30" y="252">nombre : string</text>
+  <rect class="c" x="262" y="180" width="185" height="136" stroke-width="2.5"/><rect class="h" x="262" y="180" width="185" height="26"/><text class="t" x="354" y="198">Videojuego</text>
+  <text class="at" x="272" y="224">titulo : string (funcional)</text><text class="at" x="272" y="240">fechaLanzamiento : date</text>
+  <text class="at" x="272" y="256">clasificacionEdad : string</text><text class="at" x="272" y="272">modoJuego : string</text>
+  <text class="at" x="272" y="292">⊑ desarrolladoPor some</text><text class="at" x="272" y="306">⊑ disponibleEn some</text>
+  <rect class="c" x="530" y="185" width="150" height="92"/><rect class="h" x="530" y="185" width="150" height="24"/><text class="t" x="605" y="202">Plataforma</text>
+  <text class="at" x="540" y="227">nombre : string</text><text class="at" x="540" y="243">fabricante : string</text><text class="at" x="540" y="259">anioLanzamiento : int</text>
+  <rect class="c" x="510" y="320" width="85" height="30"/><text class="at" x="552" y="340" text-anchor="middle" font-weight="bold">Consola</text>
+  <rect class="c" x="605" y="320" width="100" height="30"/><text class="at" x="655" y="340" text-anchor="middle" font-weight="bold">Computadora</text>
+  <line class="sub" x1="552" y1="320" x2="590" y2="279"/><line class="sub" x1="655" y1="320" x2="620" y2="279"/>
+  <rect class="c" x="20" y="430" width="160" height="92"/><rect class="h" x="20" y="430" width="160" height="24"/><text class="t" x="100" y="447">Jugador</text>
+  <text class="at" x="30" y="472">nombreUsuario : string</text><text class="at" x="30" y="488">edad : integer</text><text class="at" x="30" y="504">pais : string</text>
+  <rect class="c" x="275" y="430" width="160" height="92"/><rect class="h" x="275" y="430" width="160" height="24"/><text class="t" x="355" y="447">Resena</text>
+  <text class="at" x="285" y="472">puntuacion : integer</text><text class="at" x="285" y="488">comentario : string</text><text class="at" x="285" y="504">fecha : date</text>
+  <rect class="c" x="520" y="430" width="160" height="92"/><rect class="h" x="520" y="430" width="160" height="24"/><text class="t" x="600" y="447">Premio</text>
+  <text class="at" x="530" y="472">nombre : string</text><text class="at" x="530" y="488">categoria : string</text><text class="at" x="530" y="504">anio : integer</text>
+  <line class="l" x1="300" y1="180" x2="175" y2="112"/><rect class="lbg" x="182" y="128" width="112" height="14"/><text class="lb" x="238" y="139">desarrolladoPor / desarrolla</text>
+  <line class="l" x1="410" y1="180" x2="540" y2="96"/><rect class="lbg" x="440" y="124" width="68" height="14"/><text class="lb" x="474" y="135">tieneGenero</text>
+  <path class="l" d="M680,45 C720,45 720,85 682,85"/><text class="lb" x="640" y="112">esSubgeneroDe</text>
+  <line class="l" x1="447" y1="235" x2="530" y2="235"/><text class="lb" x="488" y="228">disponibleEn</text>
+  <line class="l" x1="262" y1="248" x2="170" y2="248"/><text class="lb" x="216" y="241">perteneceASaga</text>
+  <line class="l" x1="430" y1="316" x2="560" y2="430"/><rect class="lbg" x="450" y="385" width="62" height="14"/><text class="lb" x="481" y="396">ganoPremio</text>
+  <line class="l" x1="355" y1="430" x2="355" y2="316"/><rect class="lbg" x="360" y="368" width="40" height="14"/><text class="lb" x="380" y="379">evalua</text>
+  <line class="l" x1="180" y1="485" x2="275" y2="485"/><text class="lb" x="227" y="478">escribe</text>
+  <line class="l" x1="140" y1="430" x2="285" y2="316"/><rect class="lbg" x="178" y="362" width="52" height="14"/><text class="lb" x="204" y="373">haJugado</text>
+</svg>
+<figcaption>Figura 2. Modelo de la ontología: clases (recuadros), propiedades de datos (dentro de cada recuadro), propiedades de objeto (flechas) y subclases (flechas punteadas).</figcaption></figure>
+
+<h3>7.1 Clases y su finalidad</h3>
+<table>
+  <tr><th style="width:18%">Clase</th><th>Finalidad</th><th style="width:34%">Axiomas</th></tr>
+  <tr><td><b>Videojuego</b></td><td>Concepto central; sobre él trabajan la búsqueda, la ficha y las recomendaciones.</td><td><code>desarrolladoPor some Desarrolladora</code>, <code>disponibleEn some Plataforma</code></td></tr>
+  <tr><td><b>Desarrolladora</b></td><td>Estudio que crea el juego; permite navegar a «otros juegos del mismo estudio».</td><td>—</td></tr>
+  <tr><td><b>Genero</b></td><td>Clasifica los juegos. Forma una jerarquía con <i>esSubgeneroDe</i> (transitiva), que se usa en búsquedas y recomendaciones.</td><td>—</td></tr>
+  <tr><td><b>Plataforma</b> (Consola, Computadora)</td><td>Dónde se puede jugar; filtro principal del buscador.</td><td>Consola y Computadora son disjuntas</td></tr>
+  <tr><td><b>Saga</b></td><td>Agrupa juegos de una misma franquicia; da el mayor peso en las recomendaciones.</td><td>—</td></tr>
+  <tr><td><b>Premio</b></td><td>Reconocimiento (The Game Awards, Juego del año) con categoría y año.</td><td>—</td></tr>
+  <tr><td><b>Jugador</b></td><td>Usuario que juega y reseña.</td><td>—</td></tr>
+  <tr><td><b>Resena</b></td><td>Opinión con puntuación; alimenta el ranking.</td><td><code>evalua exactly 1 Videojuego</code></td></tr>
+</table>
+<p>Las 8 clases principales son <b>disjuntas</b> entre sí (<code>owl:AllDisjointClasses</code>).</p>
+<h3>7.2 Propiedades de objeto</h3>
+<table>
+  <tr><th>Propiedad</th><th>Dominio → Rango</th><th>Características</th><th>Finalidad</th></tr>
+  <tr><td>desarrolladoPor / desarrolla</td><td>Videojuego → Desarrolladora</td><td>inversas</td><td>Navegar en ambos sentidos.</td></tr>
+  <tr><td>tieneGenero</td><td>Videojuego → Genero</td><td>—</td><td>Clasificar.</td></tr>
+  <tr><td>esSubgeneroDe</td><td>Genero → Genero</td><td>transitiva</td><td>Jerarquía de géneros.</td></tr>
+  <tr><td>disponibleEn</td><td>Videojuego → Plataforma</td><td>—</td><td>Filtrar por plataforma.</td></tr>
+  <tr><td>perteneceASaga</td><td>Videojuego → Saga</td><td>funcional</td><td>Un juego pertenece como máximo a una saga.</td></tr>
+  <tr><td>ganoPremio</td><td>Videojuego → Premio</td><td>—</td><td>Premios recibidos.</td></tr>
+  <tr><td>escribe</td><td>Jugador → Resena</td><td>funcional inversa</td><td>Cada reseña tiene un solo autor.</td></tr>
+  <tr><td>evalua</td><td>Resena → Videojuego</td><td>funcional</td><td>Cada reseña evalúa un juego.</td></tr>
+  <tr><td>haJugado</td><td>Jugador → Videojuego</td><td>—</td><td>Historial del jugador.</td></tr>
+</table>
+<h3>7.3 Propiedades de datos</h3>
+<p><i>titulo</i>, <i>fechaLanzamiento</i> (xsd:date), <i>clasificacionEdad</i>, <i>modoJuego</i> (Videojuego); <i>nombre</i> y <i>pais</i> (compartidas, sin dominio, para no generar inferencias erróneas); <i>anioFundacion</i> (Desarrolladora); <i>fabricante</i>, <i>anioLanzamiento</i> (Plataforma); <i>categoria</i>, <i>anio</i> (Premio); <i>nombreUsuario</i>, <i>edad</i> (Jugador); <i>puntuacion</i>, <i>comentario</i>, <i>fecha</i> (Resena). En total son 16, con su tipo XSD.</p>
+<h3>7.4 Individuos</h3>
+<table>
+  <tr><th style="width:20%">Clase</th><th style="width:6%">N.º</th><th>Ejemplos</th></tr>
+  <tr><td>Videojuego</td><td>14</td><td>Elden Ring, Dark Souls, Dark Souls III, Bloodborne, Sekiro, Zelda BotW, Zelda TotK, Super Mario Odyssey, Hollow Knight, God of War, The Witcher 3, Baldur's Gate 3, Hades, Astro Bot</td></tr>
+  <tr><td>Desarrolladora</td><td>8</td><td>FromSoftware, Nintendo EPD, Team Cherry, Santa Monica Studio, CD Projekt Red, Larian Studios, Supergiant Games, Team Asobi</td></tr>
+  <tr><td>Genero</td><td>9</td><td>Rol ⊃ Rol de acción, Rol por turnos; Acción ⊃ Acción-aventura ⊃ Metroidvania; Acción ⊃ Plataformas; Mundo abierto; Roguelike</td></tr>
+  <tr><td>Plataforma</td><td>9</td><td>PC; PlayStation 3/4/5; Xbox 360, Xbox One, Xbox Series X/S; Nintendo Switch; Wii U</td></tr>
+  <tr><td>Saga / Premio</td><td>7 / 7</td><td>Dark Souls, Zelda, God of War... / The Game Awards Juego del año 2015, 2017, 2018, 2019, 2022, 2023, 2024</td></tr>
+  <tr><td>Jugador / Resena</td><td>4 / 9</td><td>ana_gamer, luis_pe, sofi_rpg, diego_plat / 9 reseñas con puntuación del 1 al 5</td></tr>
+</table>
+<figure><img src="../capturas/01_protege_metricas.png"><figcaption>Captura 1. Ontología en Protégé: 10 clases, 10 propiedades de objeto, 16 de datos y 67 individuos.</figcaption></figure>
+<figure><img src="../capturas/02_protege_clases.png"><figcaption>Captura 2. Jerarquía de clases y restricciones de Videojuego, con sus instancias.</figcaption></figure>
+<figure class="s"><img src="../capturas/03_protege_propiedades_objeto.png"><figcaption>Captura 3. Propiedad <i>desarrollado por</i>: dominio, rango e inversa.</figcaption></figure>
+<figure class="s"><img src="../capturas/05_protege_inferencia_hermit.png"><figcaption>Captura 4. HermiT deduce que FromSoftware <i>desarrolla</i> 5 juegos (filas resaltadas), aunque solo se escribió <i>desarrolladoPor</i>.</figcaption></figure>
+<figure class="s"><img src="../capturas/06_protege_dl_query.png"><figcaption>Captura 5. Consulta DL: juegos de Acción o de cualquier subgénero suyo. HermiT usa la transitividad de <i>esSubgeneroDe</i> y encuentra 8 juegos, los mismos que la consulta SPARQL 02.</figcaption></figure>
+
+<!-- ============================================================ 8 -->
+<h2>8. Representación de datos mediante RDF</h2>
+<p>Los datos están en <code>datos/gamegraph.ttl</code>: <b>626 triples</b> en Turtle, con la ontología y sus individuos. Con los juegos importados, la alineación y los enlaces, el grafo de trabajo llega a unos <b>700 triples</b>, y a unos <b>2.900</b> después de razonar.</p>
+<ul>
+  <li><b>URIs:</b> cada recurso tiene una URI en <code>http://gamegraph.org/ontologia#</code>; los recursos externos usan las URIs de Wikidata (<code>http://www.wikidata.org/entity/Q…</code>).</li>
+  <li><b>Tipos:</b> se declaran con <code>rdf:type</code> (<code>a</code> en Turtle), por ejemplo <code>gg:EldenRing a gg:Videojuego</code>.</li>
+  <li><b>Propiedades y relaciones:</b> los literales llevan su tipo (<code>"2022-02-25"^^xsd:date</code>), y las relaciones son triples cuyo objeto es otra URI.</li>
+  <li><b>Coherencia con la ontología:</b> la prueba automática revisa que todo videojuego tenga título, fecha, desarrolladora y plataforma, y que toda reseña evalúe exactamente un juego. Además, el <code>.owl</code> de Protégé contiene los mismos individuos.</li>
+</ul>
+<figure>
+<svg viewBox="0 0 720 250" width="96%" xmlns="http://www.w3.org/2000/svg" font-family="Arial">
+  <defs><marker id="g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#000"/></marker></defs>
+  <style>.n{fill:#fff;stroke:#000;stroke-width:1.5}.lit{fill:#fff;stroke:#000;stroke-dasharray:3 2}.x{font-size:10.5px;text-anchor:middle}.e{stroke:#000;stroke-width:1.2;marker-end:url(#g)}.p{font-size:9.5px;font-style:italic;text-anchor:middle}</style>
+  <ellipse class="n" cx="330" cy="120" rx="70" ry="22" stroke-width="2.5"/><text class="x" x="330" y="124" font-weight="bold">gg:EldenRing</text>
+  <ellipse class="n" cx="95" cy="40" rx="68" ry="18"/><text class="x" x="95" y="44">gg:Videojuego</text>
+  <ellipse class="n" cx="95" cy="200" rx="72" ry="18"/><text class="x" x="95" y="204">gg:FromSoftware</text>
+  <ellipse class="n" cx="330" cy="225" rx="72" ry="18"/><text class="x" x="330" y="229">gg:RolDeAccion</text>
+  <ellipse class="n" cx="600" cy="225" rx="58" ry="18"/><text class="x" x="600" y="229">gg:Rol</text>
+  <ellipse class="n" cx="610" cy="120" rx="80" ry="18"/><text class="x" x="610" y="124">wd:Q64826862</text>
+  <ellipse class="n" cx="600" cy="35" rx="75" ry="18"/><text class="x" x="600" y="39">gg:TGA_GOTY_2022</text>
+  <rect class="lit" x="245" y="18" width="140" height="26"/><text class="x" x="315" y="35">"2022-02-25"^^xsd:date</text>
+  <line class="e" x1="275" y1="106" x2="150" y2="50"/><text class="p" x="200" y="68">rdf:type</text>
+  <line class="e" x1="268" y1="132" x2="150" y2="190"/><text class="p" x="190" y="152">gg:desarrolladoPor</text>
+  <line class="e" x1="330" y1="142" x2="330" y2="205"/><text class="p" x="380" y="175">gg:tieneGenero</text>
+  <line class="e" x1="402" y1="225" x2="540" y2="225"/><text class="p" x="470" y="218">gg:esSubgeneroDe</text>
+  <line class="e" x1="400" y1="120" x2="528" y2="120"/><text class="p" x="464" y="113">owl:sameAs</text>
+  <line class="e" x1="380" y1="104" x2="545" y2="48"/><text class="p" x="470" y="66">gg:ganoPremio</text>
+  <line class="e" x1="325" y1="98" x2="318" y2="46"/><text class="p" x="370" y="78">gg:fechaLanzamiento</text>
+</svg>
+<figcaption>Figura 3. Fragmento del grafo RDF alrededor de gg:EldenRing (elipses = recursos con URI, recuadro punteado = literal).</figcaption></figure>
+<pre>gg:EldenRing a owl:NamedIndividual , gg:Videojuego ;
+    gg:titulo           "Elden Ring" ;
+    gg:fechaLanzamiento "2022-02-25"^^xsd:date ;
+    gg:clasificacionEdad "M" ;
+    gg:desarrolladoPor  gg:FromSoftware ;
+    gg:tieneGenero      gg:RolDeAccion , gg:MundoAbierto ;
+    gg:disponibleEn     gg:PC , gg:PlayStation4 , gg:PlayStation5 , gg:XboxOne , gg:XboxSeriesXS ;
+    gg:ganoPremio       gg:TGA_GOTY_2022 .
+
+gg:RolDeAccion a owl:NamedIndividual , gg:Genero ; gg:nombre "Rol de acción" ; gg:esSubgeneroDe gg:Rol .
+
+gg:Resena_001 a owl:NamedIndividual , gg:Resena ;
+    gg:evalua gg:EldenRing ; gg:puntuacion 5 ; gg:fecha "2026-11-10"^^xsd:date ;
+    gg:comentario "Mundo abierto enorme y jefes memorables." .
+
+# enlaces/enlaces_wikidata.ttl (generado)
+gg:EldenRing owl:sameAs wd:Q64826862 .</pre>
+
+<!-- ============================================================ 9 -->
+<h2>9. Alineación de esquemas y vinculación de datos</h2>
+<div class="box"><b>Criterio.</b> Se declaró <code>owl:equivalentClass</code> u <code>owl:equivalentProperty</code> solo cuando los dos términos significan <i>exactamente</i> lo mismo. Si el término externo es más general, se usó <code>rdfs:subClassOf</code> o <code>rdfs:subPropertyOf</code>. Se usó <code>owl:sameAs</code> solo cuando se comprobó que ambas URIs nombran la misma entidad, nunca por un nombre parecido.</div>
+<h3>9.1 Alineación de esquemas (enlaces/alineacion_esquemas.ttl)</h3>
+<table>
+  <tr><th style="width:42%">Correspondencia</th><th>Justificación</th></tr>
+  <tr><td><code>gg:Videojuego owl:equivalentClass schema:VideoGame</code></td><td>schema.org define VideoGame como un juego electrónico con interacción en pantalla: es el mismo concepto.</td></tr>
+  <tr><td><code>gg:Saga owl:equivalentClass schema:VideoGameSeries</code></td><td>Una serie de videojuegos es exactamente una saga.</td></tr>
+  <tr><td><code>gg:disponibleEn owl:equivalentProperty schema:gamePlatform</code></td><td>Propiedad propia de los videojuegos: la plataforma en la que se juega.</td></tr>
+  <tr><td><code>gg:Resena ⊑ schema:Review</code>; <code>gg:Jugador ⊑ schema:Person</code>; <code>gg:Desarrolladora ⊑ schema:Organization</code></td><td>Los términos de schema.org son más generales: hay reseñas de libros, personas que no juegan y organizaciones que no desarrollan juegos.</td></tr>
+  <tr><td><code>gg:desarrolladoPor ⊑ wdt:P178</code>, <code>gg:disponibleEn ⊑ wdt:P400</code>, <code>gg:tieneGenero ⊑ wdt:P136</code>, <code>gg:perteneceASaga ⊑ wdt:P179</code>, <code>gg:ganoPremio ⊑ wdt:P166</code>, <code>gg:fechaLanzamiento ⊑ wdt:P577</code></td><td>Wikidata usa estas propiedades también para software, libros o películas. Si se declarara <code>desarrolladoPor ≡ P178</code>, el razonador concluiría que cualquier programa con desarrollador es un <i>gg:Videojuego</i>, por el dominio de la propiedad. Eso sería un error, así que se usó subpropiedad.</td></tr>
+  <tr><td><code>gg:titulo ⊑ schema:name</code>; <code>gg:evalua ⊑ schema:itemReviewed</code>; <code>gg:comentario ⊑ schema:reviewBody</code></td><td>Las propiedades de schema.org aplican a cualquier recurso o tipo de reseña.</td></tr>
+</table>
+<p><b>Sin correspondencia (justificado):</b> <i>Plataforma</i> (schema.org no tiene una clase de plataforma), <i>Premio</i> (en schema.org, <code>award</code> es un texto, no un recurso) y <i>puntuacion</i> (<code>reviewRating</code> apunta a un objeto Rating, no a un número).</p>
+<h3>9.2 Vinculación de recursos: owl:sameAs con Wikidata</h3>
+<p>Los enlaces los genera el programa <code>src/generar_enlaces.py</code> con estas reglas:</p>
+<ol>
+  <li><b>Videojuegos:</b> se busca en la API de Wikidata y se acepta el candidato solo si (a) es instancia de videojuego (<code>wdt:P31 wd:Q7889</code>), (b) tiene el mismo título, (c) su desarrollador (<code>wdt:P178</code>) tiene el mismo nombre que la desarrolladora de GameGraph y (d) coincide el año (<code>wdt:P577</code>). Además debe ser el único candidato que cumpla las cuatro condiciones.</li>
+  <li><b>Desarrolladoras:</b> se enlazan con la entidad que Wikidata registra como desarrollador de un juego ya enlazado, si los nombres coinciden.</li>
+  <li><b>Plataformas y géneros:</b> se enlazan con una entidad que Wikidata usa como plataforma (<code>P400</code>) o género (<code>P136</code>) de un juego ya enlazado, si su nombre coincide (con una tabla de traducciones como «PC (Windows)» = «Microsoft Windows») y es la única coincidencia. Las dos fuentes afirman que el mismo juego tiene esa plataforma o ese género.</li>
+</ol>
+<table>
+  <tr><th>Tipo</th><th>Enlazados</th><th>Ejemplos</th></tr>
+  <tr><td>Videojuegos</td><td>13 de 14</td><td>gg:EldenRing = wd:Q64826862; gg:GodOfWar2018 = wd:Q18345138</td></tr>
+  <tr><td>Desarrolladoras</td><td>8 de 8</td><td>gg:FromSoftware = wd:Q2414469</td></tr>
+  <tr><td>Plataformas</td><td>9 de 9</td><td>gg:PC = wd:Q1406 (Microsoft Windows); gg:NintendoSwitch = wd:Q19610114</td></tr>
+  <tr><td>Géneros</td><td>6 de 9</td><td>gg:RolDeAccion = wd:Q1422746; gg:Metroidvania = wd:Q19643088</td></tr>
+</table>
+<p><b>Casos que la regla rechazó a propósito:</b></p>
+<ul>
+  <li>Al buscar «Elden Ring» aparecen la <i>película</i> (no es videojuego), la <i>serie</i> Elden Ring (es una saga) y <i>Elden Ring Nightreign</i> (otro juego, de 2025). Ninguno se enlazó.</li>
+  <li>«God of War» tiene varios juegos con el mismo título; la condición del año (2018) elige el correcto.</li>
+  <li><b>Super Mario Odyssey no se enlazó.</b> Wikidata registra como desarrollador a <i>Nintendo</i>, la empresa matriz (Q8093), y GameGraph a <i>Nintendo EPD</i>, su estudio interno. Son entidades distintas, así que la regla no afirma la identidad. La consulta 08 detecta este caso.</li>
+  <li>Los géneros «Acción», «Mundo abierto» y «Rol por turnos» no aparecen como género de ningún juego enlazado en Wikidata, así que no se enlazaron.</li>
+</ul>
+
+<!-- ============================================================ 10 -->
+<h2 class="pb">10. Consultas SPARQL implementadas</h2>
+<p>Se implementaron <b>8 consultas</b> sobre el grafo propio, guardadas en <code>consultas/*.rq</code>. Las usan la aplicación, <code>src/ejecutar_consultas.py</code> y las pruebas. Los resultados que se muestran abajo se obtuvieron al generar este informe, ejecutando cada consulta con RDFLib.</p>
+
+<div class="q"><h3>Consulta 01 – Catálogo filtrado por plataforma y año</h3>
+<p><b>Propósito:</b> buscar juegos disponibles en PC lanzados desde 2017, con su desarrolladora y país; es la base del buscador. <b>Técnicas:</b> SELECT, FILTER, ORDER BY.</p>
+{{RQ:01}}{{RES:01}}</div>
+
+<div class="q"><h3>Consulta 02 – Juegos de un género incluyendo sus subgéneros</h3>
+<p><b>Propósito:</b> encontrar todos los juegos de «Acción», aunque estén clasificados en un subgénero (Acción-aventura, Metroidvania, Plataformas). <b>Técnicas:</b> ruta de propiedades <code>esSubgeneroDe*</code>, GROUP_CONCAT.</p>
+{{RQ:02}}{{RES:02}}</div>
+
+<div class="q"><h3>Consulta 03 – Ranking según las reseñas</h3>
+<p><b>Propósito:</b> número de reseñas y promedio por juego; los juegos sin reseñas también aparecen, con 0. <b>Técnicas:</b> OPTIONAL, GROUP BY, COUNT, AVG.</p>
+{{RQ:03}}{{RES:03}}</div>
+
+<div class="q"><h3>Consulta 04 – Recomendaciones de juegos similares</h3>
+<p><b>Propósito:</b> recomendar juegos parecidos a Elden Ring sumando puntos por misma saga (4), misma desarrolladora (3) y cada género compartido, incluidos los géneros padre (2). <b>Técnicas:</b> VALUES, UNION, BIND, SUM, GROUP_CONCAT.</p>
+{{RQ:04}}{{RES:04}}</div>
+
+<div class="q"><h3>Consulta 05 – Resumen por desarrolladora</h3>
+<p><b>Propósito:</b> cuántos juegos y cuántos premios tiene cada desarrolladora. <b>Técnicas:</b> ruta inversa <code>^</code>, OPTIONAL, COUNT DISTINCT, HAVING.</p>
+{{RQ:05}}{{RES:05}}</div>
+
+<div class="q"><h3>Consulta 06 – ¿FromSoftware ganó Juego del año con un juego de PC?</h3>
+<p><b>Propósito:</b> comprobar una condición. <b>Técnicas:</b> ASK.</p>
+{{RQ:06}}{{RES:06}}</div>
+
+<div class="q"><h3>Consulta 07 – Exportar el catálogo con schema.org</h3>
+<p><b>Propósito:</b> generar un grafo nuevo con el vocabulario schema.org, para que otros sistemas lo entiendan; aplica la alineación. <b>Técnicas:</b> CONSTRUCT, OPTIONAL.</p>
+{{RQ:07}}{{RES:07}}</div>
+
+<div class="q"><h3>Consulta 08 – Recursos sin enlace con Wikidata</h3>
+<p><b>Propósito:</b> control de calidad de la vinculación: qué juegos, plataformas o géneros no se pueden completar con la fuente externa. <b>Técnicas:</b> FILTER NOT EXISTS, VALUES.</p>
+{{RQ:08}}{{RES:08}}</div>
+
+<figure class="s"><img src="../capturas/18_consola_consultas_01_02.png"><figcaption>Captura 6. Ejecución de las consultas 01 y 02 desde Python (<code>src/ejecutar_consultas.py</code>).</figcaption></figure>
+<figure class="s"><img src="../capturas/19_consola_consultas_03_04.png"><figcaption>Captura 7. Ejecución de las consultas 03 y 04.</figcaption></figure>
+<figure class="s"><img src="../capturas/20_consola_consultas_05_06_08.png"><figcaption>Captura 8. Ejecución de las consultas 05, 06 (ASK) y 08.</figcaption></figure>
+<figure class="s"><img src="../capturas/21_consola_consulta_07.png"><figcaption>Captura 9. Ejecución de la consulta 07 (CONSTRUCT).</figcaption></figure>
+
+<!-- ============================================================ 11 -->
+<h2>11. Integración de la fuente externa</h2>
+<table>
+  <tr><th style="width:24%">Aspecto</th><th>Descripción</th></tr>
+  <tr><td>Fuente</td><td><b>Wikidata</b>, la base de conocimiento libre de la Fundación Wikimedia. Se usan su <b>endpoint SPARQL</b> (<code>https://query.wikidata.org/sparql</code>, alternativa B) y su <b>API REST</b> (<code>https://www.wikidata.org/w/api.php</code>, alternativa A). Ninguna de las dos requiere clave de acceso.</td></tr>
+  <tr><td>Información que aporta</td><td>Distribuidoras (P123), premios (P166), plataformas (P400), géneros (P136), modos de juego (P404), sitio web (P856), artículo de Wikipedia en español y el catálogo de juegos de cada desarrolladora.</td></tr>
+  <tr><td>Cómo se consulta</td><td><code>wikidata.py</code> envía la consulta SPARQL por HTTP GET con <code>requests</code> (<code>format=json</code>), con un User-Agent identificado y reintentos si Wikidata responde 429 (demasiadas peticiones). El QID se obtiene del enlace <code>owl:sameAs</code> del recurso.</td></tr>
+  <tr><td>Cómo se procesan los resultados</td><td>El JSON de resultados SPARQL (<code>results.bindings</code>) se convierte en listas de diccionarios y se agrupa por propiedad. La aplicación guarda las respuestas en caché por una hora (<code>st.cache_data</code>).</td></tr>
+  <tr><td>Relación con los datos propios</td><td>(1) Los valores externos se traducen a recursos propios con los enlaces <code>owl:sameAs</code> de plataformas, géneros y desarrolladoras, y se comparan («en ambas fuentes», «solo en Wikidata», «solo en GameGraph»). (2) Los juegos importados se convierten a la ontología GameGraph y quedan conectados con los recursos existentes. (3) Con el razonador se pueden consultar los datos propios con el vocabulario de Wikidata.</td></tr>
+</table>
+<p>Consulta externa usada en la ficha, con <code>wd:Q64826862</code> (Elden Ring) obtenido del enlace <code>owl:sameAs</code>:</p>
+<pre>SELECT ?prop ?valor ?valorLabel WHERE {
+  VALUES ?juego { wd:Q64826862 }
+  { ?juego wdt:P123 ?valor . BIND("distribuidora" AS ?prop) }
+  UNION { ?juego wdt:P400 ?valor . BIND("plataforma" AS ?prop) }
+  UNION { ?juego wdt:P136 ?valor . BIND("genero" AS ?prop) }
+  UNION { ?juego wdt:P166 ?valor . BIND("premio" AS ?prop) }
+  UNION { ?valor schema:about ?juego ; schema:isPartOf &lt;https://es.wikipedia.org/&gt; . BIND("wikipedia" AS ?prop) }
+  SERVICE wikibase:label { bd:serviceParam wikibase:language "es,en,mul". }
+}</pre>
+<p><b>Resultado real para Elden Ring:</b> distribuidoras Bandai Namco Entertainment y FromSoftware, 37 premios, modos un jugador, multijugador y cooperativo, sitio web oficial y artículo en Wikipedia en español. Ninguno de estos datos está en GameGraph: los aporta la fuente externa. En plataformas, las dos fuentes coinciden en 5, y Wikidata agrega <i>Nintendo Switch 2</i>.</p>
+
+<!-- ============================================================ 12 -->
+<h2>12. Descripción y funcionamiento de la aplicación</h2>
+<p>Aplicación web en <b>Streamlit</b> (<code>streamlit run app.py</code>) con seis secciones:</p>
+<table>
+  <tr><th style="width:24%">Sección</th><th>Qué hace</th><th style="width:26%">Tecnologías</th></tr>
+  <tr><td>Inicio</td><td>Problema, métricas del grafo y arquitectura.</td><td>SPARQL COUNT</td></tr>
+  <tr><td>Buscar juegos</td><td>Filtros por género (con subgéneros), plataforma, desarrolladora, años y texto. Muestra la consulta SPARQL generada.</td><td>SPARQL dinámico, rutas de propiedades, FILTER</td></tr>
+  <tr><td>Ficha del juego</td><td>Datos propios y datos de Wikidata lado a lado, tabla de integración, reseñas, recomendaciones y subgrafo RDF.</td><td>SPARQL local, endpoint SPARQL de Wikidata, owl:sameAs</td></tr>
+  <tr><td>Consultas SPARQL</td><td>Las 8 consultas con su propósito y un editor para modificarlas y ejecutarlas (opcionalmente con razonador). También consultas libres al endpoint de Wikidata.</td><td>SELECT, ASK, CONSTRUCT, owlrl</td></tr>
+  <tr><td>Importar desde Wikidata</td><td>Busca juegos de una desarrolladora enlazada que no están en GameGraph, muestra los triples y los guarda en <code>datos/importados.ttl</code>.</td><td>Endpoint SPARQL, API REST, RDFLib</td></tr>
+  <tr><td>Alineación y enlaces</td><td>Correspondencias, enlaces <code>owl:sameAs</code> con vínculo a Wikidata y prueba del razonador.</td><td>OWL-RL</td></tr>
+</table>
+<figure class="s"><img src="../capturas/07_app_inicio.png"><figcaption>Captura 10. Inicio: métricas del grafo y arquitectura.</figcaption></figure>
+<figure class="s"><img src="../capturas/08_app_buscar.png"><figcaption>Captura 11. Búsqueda de juegos (cada filtro se traduce en SPARQL).</figcaption></figure>
+<figure class="s"><img src="../capturas/09_app_ficha.png"><figcaption>Captura 12. Ficha de Elden Ring: datos propios (izquierda) y datos de Wikidata consultados en vivo (derecha).</figcaption></figure>
+<figure class="s"><img src="../capturas/10_app_ficha_integracion.png"><figcaption>Captura 13. Integración: en qué coinciden las fuentes y qué aporta cada una; recomendaciones con la consulta 04.</figcaption></figure>
+<figure class="s"><img src="../capturas/11_app_ficha_sin_enlace.png"><figcaption>Captura 14. Super Mario Odyssey no tiene enlace (ver 9.2), así que la aplicación avisa que no puede completarlo con Wikidata.</figcaption></figure>
+<figure class="s"><img src="../capturas/12_app_sparql.png"><figcaption>Captura 15. Sección de consultas SPARQL: propósito, técnicas y código editable.</figcaption></figure>
+<figure class="s"><img src="../capturas/13_app_sparql_resultado.png"><figcaption>Captura 16. Resultado de la consulta 04 y consultas al endpoint de Wikidata.</figcaption></figure>
+<figure class="s"><img src="../capturas/14_app_sparql_construct.png"><figcaption>Captura 17. CONSTRUCT: grafo nuevo con el vocabulario schema.org.</figcaption></figure>
+<figure class="s"><img src="../capturas/15_app_importar.png"><figcaption>Captura 18. Importador: juegos de la desarrolladora que están en Wikidata pero no en GameGraph.</figcaption></figure>
+<figure class="s"><img src="../capturas/16_app_enlaces.png"><figcaption>Captura 19. Alineación de esquemas y enlaces owl:sameAs.</figcaption></figure>
+<figure class="s"><img src="../capturas/17_app_razonamiento.png"><figcaption>Captura 20. Razonamiento: sin razonar, ningún juego es schema:VideoGame; con OWL-RL lo son los 14. Además, una consulta escrita solo con Wikidata (<code>wdt:P178 wd:Q2414469</code>) devuelve los juegos de FromSoftware de GameGraph.</figcaption></figure>
+
+<!-- ============================================================ 13 -->
+<h2>13. Pruebas y resultados obtenidos</h2>
+<p>El programa <code>src/pruebas.py</code> ejecuta <b>15 pruebas automáticas</b>, y las 15 pasaron. Además se probaron las seis secciones de la aplicación con el probador de Streamlit (<code>AppTest</code>), sin errores.</p>
+<table>
+  <tr><th>Prueba</th><th>Resultado obtenido</th></tr>
+  <tr><td>Carga del Turtle</td><td>626 triples, 10 clases, 10 + 16 propiedades, 67 individuos</td></tr>
+  <tr><td>.owl de Protégé vs .ttl</td><td>Los 67 individuos están en ambos archivos</td></tr>
+  <tr><td>Coherencia de datos</td><td>14/14 juegos completos; 9/9 reseñas evalúan exactamente un juego</td></tr>
+  <tr><td>Consultas 01 a 08</td><td>Todas devuelven el resultado esperado (ver la sección 10)</td></tr>
+  <tr><td>Consistencia (HermiT, en Protégé)</td><td>Ontología consistente; se infieren <i>desarrolla</i> y la jerarquía de géneros</td></tr>
+  <tr><td>Razonador OWL-RL</td><td>700 → 2.897 triples; 14/14 juegos son schema:VideoGame</td></tr>
+  <tr><td>Wikidata (SPARQL)</td><td>Detalle de Elden Ring: Bandai Namco y 37 premios; 62 juegos de FromSoftware disponibles para importar</td></tr>
+  <tr><td>Generación de enlaces</td><td>36 enlaces owl:sameAs: 13 juegos, 8 desarrolladoras, 9 plataformas y 6 géneros. Los rechazos están justificados (sección 9.2)</td></tr>
+</table>
+<figure class="s"><img src="../capturas/22_consola_pruebas.png"><figcaption>Captura 21. Ejecución de las 15 pruebas automáticas.</figcaption></figure>
+
+<!-- ============================================================ 14 -->
+<h2>14. Conclusiones</h2>
+<ul>
+  <li>La ontología permitió expresar conocimiento que una tabla no captura: jerarquías transitivas, relaciones inversas, restricciones y clases disjuntas. Gracias a eso, una búsqueda de «Acción» encuentra juegos de metroidvania o de plataformas sin programar esa lógica aparte; el resultado coincide en HermiT y en SPARQL.</li>
+  <li>SPARQL resolvió las preguntas del problema (búsqueda, ranking, recomendaciones, control de calidad) directamente sobre el grafo, y CONSTRUCT permitió publicar los mismos datos con el vocabulario schema.org.</li>
+  <li>La integración con Wikidata funcionó por <b>enlaces</b>, no por copiar datos. Con <code>owl:sameAs</code>, la aplicación consulta la fuente externa en vivo, compara las fuentes e importa juegos nuevos ya conectados con los recursos propios.</li>
+  <li>La vinculación debe justificarse. Exigir cuatro condiciones evitó enlaces falsos, como la película y la serie de Elden Ring. También mostró diferencias reales entre fuentes, como Nintendo frente a Nintendo EPD, que el proyecto prefiere informar antes que ocultar.</li>
+  <li>Distinguir equivalencia de subclase o subpropiedad es clave: declarar mal una equivalencia haría que el razonador dedujera hechos falsos.</li>
+  <li><b>Trabajo futuro:</b> publicar el grafo en Apache Jena Fuseki con su propio endpoint, ampliar el catálogo con el importador y agregar reseñas desde la aplicación.</li>
+</ul>
+
+<!-- ============================================================ 15 -->
+<h2>15. Referencias bibliográficas</h2>
+<ol class="small">
+  <li>Allemang, D., Hendler, J. y Gandon, F. (2020). <i>Semantic Web for the Working Ontologist: Effective Modeling for Linked Data, RDFS, and OWL</i> (3.ª ed.). ACM Books.</li>
+  <li>Hitzler, P., Krötzsch, M. y Rudolph, S. (2009). <i>Foundations of Semantic Web Technologies</i>. Chapman &amp; Hall/CRC.</li>
+  <li>W3C (2014). <i>RDF 1.1 Concepts and Abstract Syntax</i> y <i>RDF 1.1 Turtle</i>. https://www.w3.org/TR/rdf11-concepts/ , https://www.w3.org/TR/turtle/</li>
+  <li>W3C (2013). <i>SPARQL 1.1 Query Language</i>. https://www.w3.org/TR/sparql11-query/</li>
+  <li>W3C (2012). <i>OWL 2 Web Ontology Language Primer</i> (2.ª ed.) y <i>OWL 2 Profiles</i> (OWL 2 RL). https://www.w3.org/TR/owl2-primer/</li>
+  <li>Musen, M. A. (2015). The Protégé project: A look back and a look forward. <i>AI Matters, 1</i>(4), 4–12.</li>
+  <li>Vrandečić, D. y Krötzsch, M. (2014). Wikidata: A free collaborative knowledgebase. <i>Communications of the ACM, 57</i>(10), 78–85.</li>
+  <li>Bizer, C., Heath, T. y Berners-Lee, T. (2009). Linked Data – The Story So Far. <i>International Journal on Semantic Web and Information Systems, 5</i>(3), 1–22.</li>
+  <li>Euzenat, J. y Shvaiko, P. (2013). <i>Ontology Matching</i> (2.ª ed.). Springer.</li>
+  <li>Schema.org. <i>VideoGame</i>, <i>VideoGameSeries</i> y <i>gamePlatform</i>. https://schema.org/VideoGame</li>
+  <li>Wikimedia Foundation. <i>Wikidata Query Service</i> y <i>Wikibase API</i>. https://query.wikidata.org/ , https://www.wikidata.org/w/api.php</li>
+  <li>RDFLib Team. <i>RDFLib documentation</i>. https://rdflib.readthedocs.io/</li>
+  <li>Streamlit Inc. <i>Streamlit documentation</i>. https://docs.streamlit.io/</li>
+</ol>
+
+</body>
+</html>

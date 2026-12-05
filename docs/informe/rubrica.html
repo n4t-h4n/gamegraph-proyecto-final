@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Rúbrica – Autoevaluación</title>
+<style>
+ @page { size: A4; margin: 1.8cm; } * { color:#000 }
+ body { font-family: Arial, sans-serif; font-size: 10pt; line-height: 1.4; }
+ h1 { font-size: 16pt; text-align:center; margin: 0 0 4px; } h2 { font-size: 12pt; text-align:center; margin:0 0 14px; font-weight:normal }
+ table { width:100%; border-collapse: collapse; margin: 8px 0 14px; } th, td { border:1px solid #000; padding:5px 7px; vertical-align:top; text-align:left }
+ th { background:#000; color:#fff } td.c { text-align:center; font-weight:bold; font-size:12pt; vertical-align:middle }
+ .x { font-size: 13pt; } .small { font-size: 9pt }
+</style></head><body>
+<h1>EXAMEN FINAL – RÚBRICA DE PROYECTO</h1>
+<h2>Autoevaluación del equipo</h2>
+<table>
+ <tr><td style="width:28%"><b>Título del proyecto</b></td><td>GameGraph: explorador semántico de videojuegos (Proyecto Final)</td></tr>
+ <tr><td><b>Curso</b></td><td>Web Semántica y Ontologías – Docente: Josue Miguel Flores Parra</td></tr>
+ <tr><td><b>Integrante</b></td><td>Marcelo Vieri Silva Cabrera</td></tr>
+ <tr><td><b>Repositorio GitHub</b></td><td>{{REPO}}</td></tr>
+</table>
+<table>
+ <tr><th style="width:20%">Criterio</th><th style="width:9%">Bueno (5)</th><th style="width:9%">Regular (3)</th><th style="width:9%">Deficiente (1)</th><th>Evidencia</th></tr>
+ <tr><td><b>Diseño de la ontología y representación RDF</b></td><td class="c x">X</td><td class="c"></td><td class="c"></td>
+  <td class="small">Ontología OWL en Protégé con 10 clases, 10 propiedades de objeto y 16 de datos, restricciones, clases disjuntas, propiedades inversa, transitiva y funcionales, y 67 individuos. HermiT la declara consistente. Datos RDF/Turtle con URIs, tipos y relaciones coherentes. <i>Informe §7 y §8; ontologia/gamegraph.owl; datos/gamegraph.ttl.</i></td></tr>
+ <tr><td><b>Consultas SPARQL y análisis de correspondencias</b></td><td class="c x">X</td><td class="c"></td><td class="c"></td>
+  <td class="small">8 consultas funcionales: SELECT, FILTER, rutas de propiedades, OPTIONAL, GROUP BY, ASK y CONSTRUCT. Alineación con schema.org y Wikidata: 3 equivalencias y 12 correspondencias parciales, cada una justificada. 36 enlaces owl:sameAs generados con reglas verificables y casos rechazados explicados. <i>Informe §9, §10; consultas/; enlaces/.</i></td></tr>
+ <tr><td><b>Consumo e integración de información externa</b></td><td class="c x">X</td><td class="c"></td><td class="c"></td>
+  <td class="small">Consumo del endpoint SPARQL y de la API REST de Wikidata. Los resultados JSON se procesan y se relacionan con los datos propios mediante owl:sameAs: comparación entre fuentes, importación de juegos nuevos y consultas con el vocabulario de Wikidata después de razonar. <i>Informe §11; src/gamegraph/wikidata.py.</i></td></tr>
+ <tr><td><b>Aplicación funcional y documentación</b></td><td class="c x">X</td><td class="c"></td><td class="c"></td>
+  <td class="small">Aplicación web en Streamlit con 6 secciones: búsqueda, ficha integrada, recomendaciones, editor SPARQL, importación y alineación. 15 pruebas automáticas superadas. Informe técnico con las 15 secciones pedidas, README con instrucciones y video de demostración. <i>Informe §12 y §13; app.py; README.md.</i></td></tr>
+ <tr><td colspan="4" style="text-align:right"><b>Puntaje de autoevaluación</b></td><td><b>20 / 20</b></td></tr>
+</table>
+<p class="small"><b>Requisitos de entrega cumplidos:</b> repositorio público en GitHub, usado solo para este examen final, que hace referencia al repositorio de los avances (https://github.com/n4t-h4n/gamegraph-web-semantica); documento PDF; video de demostración; y esta rúbrica.</p>
+</body></html>

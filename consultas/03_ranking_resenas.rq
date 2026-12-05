@@ -1,0 +1,14 @@
+# Titulo: Ranking de juegos según las reseñas de los jugadores
+# Proposito: Calcular cuántas reseñas tiene cada juego y su puntuación promedio. Los juegos sin reseñas también aparecen gracias a OPTIONAL.
+# Tecnicas: OPTIONAL, GROUP BY, COUNT, AVG, ORDER BY
+PREFIX gg: <http://gamegraph.org/ontologia#>
+
+SELECT ?titulo (COUNT(?r) AS ?resenas) (ROUND(AVG(?p) * 10) / 10 AS ?promedio)
+WHERE {
+  ?juego a gg:Videojuego ;
+         gg:titulo ?titulo .
+  OPTIONAL { ?r gg:evalua ?juego ;
+                gg:puntuacion ?p . }
+}
+GROUP BY ?titulo
+ORDER BY DESC(?promedio) DESC(?resenas) ?titulo

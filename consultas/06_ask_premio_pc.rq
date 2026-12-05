@@ -1,0 +1,11 @@
+# Titulo: ¿FromSoftware ganó Juego del año con un juego que está en PC?
+# Proposito: Comprobar una condición sobre el grafo. Responde verdadero o falso.
+# Tecnicas: ASK
+PREFIX gg: <http://gamegraph.org/ontologia#>
+
+ASK {
+  ?juego gg:desarrolladoPor gg:FromSoftware ;
+         gg:disponibleEn gg:PC ;
+         gg:ganoPremio ?p .
+  ?p gg:categoria "Juego del año" .
+}

@@ -1,0 +1,27 @@
+# Titulo: Recomendaciones de juegos similares
+# Proposito: Recomendar juegos parecidos a uno elegido. Suma puntos por compartir saga (4), desarrolladora (3) y cada género, incluidos los géneros padre (2). Es la función de recomendación de la aplicación.
+# Tecnicas: VALUES, UNION, BIND, GROUP BY, SUM, GROUP_CONCAT
+# Parametro: base = juego elegido
+PREFIX gg: <http://gamegraph.org/ontologia#>
+
+SELECT ?titulo (SUM(?puntos) AS ?puntaje) (GROUP_CONCAT(DISTINCT ?motivo; separator="; ") AS ?motivos)
+WHERE {
+  VALUES ?base { gg:EldenRing }
+  ?otro a gg:Videojuego ;
+        gg:titulo ?titulo .
+  FILTER (?otro != ?base)
+  {
+    ?base gg:perteneceASaga ?s . ?otro gg:perteneceASaga ?s . ?s gg:nombre ?n .
+    BIND (4 AS ?puntos) BIND (CONCAT("misma saga: ", ?n) AS ?motivo)
+  } UNION {
+    ?base gg:desarrolladoPor ?d . ?otro gg:desarrolladoPor ?d . ?d gg:nombre ?n .
+    BIND (3 AS ?puntos) BIND (CONCAT("misma desarrolladora: ", ?n) AS ?motivo)
+  } UNION {
+    ?base gg:tieneGenero/gg:esSubgeneroDe* ?g . ?otro gg:tieneGenero/gg:esSubgeneroDe* ?g .
+    ?g gg:nombre ?n .
+    BIND (2 AS ?puntos) BIND (CONCAT("género: ", ?n) AS ?motivo)
+  }
+}
+GROUP BY ?titulo
+ORDER BY DESC(?puntaje) ?titulo
+LIMIT 6

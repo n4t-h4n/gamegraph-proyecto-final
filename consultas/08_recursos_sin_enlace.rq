@@ -1,0 +1,16 @@
+# Titulo: Recursos que no tienen enlace con Wikidata
+# Proposito: Control de calidad de la vinculación de datos: lista los juegos, plataformas y géneros que no tienen owl:sameAs y que, por lo tanto, no se pueden completar con información externa.
+# Tecnicas: FILTER NOT EXISTS, VALUES
+PREFIX gg:  <http://gamegraph.org/ontologia#>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+
+SELECT ?tipo ?nombre
+WHERE {
+  VALUES ?clase { gg:Videojuego gg:Plataforma gg:Genero }
+  ?r a/rdfs:subClassOf* ?clase .
+  { ?r gg:titulo ?nombre } UNION { ?r gg:nombre ?nombre }
+  FILTER NOT EXISTS { ?r owl:sameAs ?otro }
+  BIND (STRAFTER(STR(?clase), "#") AS ?tipo)
+}
+ORDER BY ?tipo ?nombre

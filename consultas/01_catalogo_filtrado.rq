@@ -1,0 +1,18 @@
+# Titulo: Catálogo filtrado por plataforma y año
+# Proposito: Buscar videojuegos disponibles en una plataforma y lanzados desde un año dado, con su desarrolladora y país. Es la base del buscador de la aplicación.
+# Tecnicas: SELECT, FILTER, ORDER BY
+PREFIX gg:  <http://gamegraph.org/ontologia#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT ?titulo ?desarrolladora ?pais ?fecha
+WHERE {
+  ?juego a gg:Videojuego ;
+         gg:titulo ?titulo ;
+         gg:fechaLanzamiento ?fecha ;
+         gg:disponibleEn gg:PC ;
+         gg:desarrolladoPor ?d .
+  ?d gg:nombre ?desarrolladora ;
+     gg:pais ?pais .
+  FILTER (YEAR(?fecha) >= 2017)
+}
+ORDER BY DESC(?fecha)

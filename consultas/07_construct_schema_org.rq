@@ -1,0 +1,21 @@
+# Titulo: Exportar el catálogo con el vocabulario schema.org
+# Proposito: Generar un grafo RDF nuevo que describe los juegos con schema.org (VideoGame, name, gamePlatform, datePublished, sameAs) para que otros sistemas lo entiendan. Aplica la alineación de esquemas.
+# Tecnicas: CONSTRUCT, OPTIONAL
+PREFIX gg:     <http://gamegraph.org/ontologia#>
+PREFIX schema: <https://schema.org/>
+PREFIX owl:    <http://www.w3.org/2002/07/owl#>
+
+CONSTRUCT {
+  ?juego a schema:VideoGame ;
+         schema:name ?titulo ;
+         schema:datePublished ?fecha ;
+         schema:gamePlatform ?nombrePlataforma ;
+         schema:sameAs ?wikidata .
+}
+WHERE {
+  ?juego a gg:Videojuego ;
+         gg:titulo ?titulo ;
+         gg:fechaLanzamiento ?fecha ;
+         gg:disponibleEn/gg:nombre ?nombrePlataforma .
+  OPTIONAL { ?juego owl:sameAs ?wikidata . }
+}

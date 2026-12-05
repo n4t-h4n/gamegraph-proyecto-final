@@ -1,0 +1,128 @@
+====================================================================================================
+ 01_catalogo_filtrado.rq  |  Catálogo filtrado por plataforma y año
+ Técnicas: SELECT, FILTER, ORDER BY
+====================================================================================================
+titulo                     desarrolladora       pais            fecha     
+----------------------------------------------------------------------------
+Baldur's Gate 3            Larian Studios       Bélgica         2023-08-03
+Elden Ring                 FromSoftware         Japón           2022-02-25
+Hades                      Supergiant Games     Estados Unidos  2020-09-17
+Sekiro: Shadows Die Twice  FromSoftware         Japón           2019-03-22
+God of War                 Santa Monica Studio  Estados Unidos  2018-04-20
+Hollow Knight              Team Cherry          Australia       2017-02-24
+(6 filas)
+
+====================================================================================================
+ 02_juegos_por_genero_jerarquia.rq  |  Juegos de un género incluyendo sus subgéneros
+ Técnicas: SELECT, ruta de propiedades (esSubgeneroDe*), GROUP_CONCAT
+====================================================================================================
+titulo                                     generos        
+------------------------------------------------------------
+Astro Bot                                  Plataformas    
+God of War                                 Acción-aventura
+Hades                                      Acción         
+Hollow Knight                              Metroidvania   
+Sekiro: Shadows Die Twice                  Acción-aventura
+Super Mario Odyssey                        Plataformas    
+The Legend of Zelda: Breath of the Wild    Acción-aventura
+The Legend of Zelda: Tears of the Kingdom  Acción-aventura
+(8 filas)
+
+====================================================================================================
+ 03_ranking_resenas.rq  |  Ranking de juegos según las reseñas de los jugadores
+ Técnicas: OPTIONAL, GROUP BY, COUNT, AVG, ORDER BY
+====================================================================================================
+titulo                                     resenas  promedio
+--------------------------------------------------------------
+Astro Bot                                  1        5       
+Baldur's Gate 3                            1        5       
+Super Mario Odyssey                        1        5       
+The Legend of Zelda: Breath of the Wild    1        5       
+The Witcher 3: Wild Hunt                   1        5       
+Elden Ring                                 2        4.5     
+Hades                                      1        4       
+Hollow Knight                              1        4       
+Bloodborne                                 0        0       
+Dark Souls                                 0        0       
+Dark Souls III                             0        0       
+God of War                                 0        0       
+Sekiro: Shadows Die Twice                  0        0       
+The Legend of Zelda: Tears of the Kingdom  0        0       
+(14 filas)
+
+====================================================================================================
+ 04_recomendaciones.rq  |  Recomendaciones de juegos similares
+ Técnicas: VALUES, UNION, BIND, GROUP BY, SUM, GROUP_CONCAT
+====================================================================================================
+titulo                     puntaje  motivos                                         
+--------------------------------------------------------------------------------------
+Bloodborne                 7        misma desarrolladora: FromSoftware; género: Rol;
+Dark Souls                 7        género: Rol de acción; género: Rol; misma desarr
+Dark Souls III             7        género: Rol; género: Rol de acción; misma desarr
+The Witcher 3: Wild Hunt   6        género: Rol; género: Rol de acción; género: Mund
+Sekiro: Shadows Die Twice  3        misma desarrolladora: FromSoftware              
+Baldur's Gate 3            2        género: Rol                                     
+(6 filas)
+
+====================================================================================================
+ 05_resumen_desarrolladoras.rq  |  Resumen por desarrolladora
+ Técnicas: ruta inversa (^), OPTIONAL, GROUP BY, COUNT DISTINCT, HAVING
+====================================================================================================
+desarrolladora                                 pais            juegos  premios
+--------------------------------------------------------------------------------
+FromSoftware                                   Japón           5       2      
+Nintendo Entertainment Planning & Development  Japón           3       1      
+Santa Monica Studio                            Estados Unidos  1       1      
+CD Projekt Red                                 Polonia         1       1      
+Larian Studios                                 Bélgica         1       1      
+Team Asobi                                     Japón           1       1      
+Team Cherry                                    Australia       1       0      
+Supergiant Games                               Estados Unidos  1       0      
+(8 filas)
+
+====================================================================================================
+ 06_ask_premio_pc.rq  |  ¿FromSoftware ganó Juego del año con un juego que está en PC?
+ Técnicas: ASK
+====================================================================================================
+Resultado ASK: True
+
+====================================================================================================
+ 07_construct_schema_org.rq  |  Exportar el catálogo con el vocabulario schema.org
+ Técnicas: CONSTRUCT, OPTIONAL
+====================================================================================================
+@prefix gg: <http://gamegraph.org/ontologia#> .
+@prefix schema: <https://schema.org/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+gg:AstroBot a schema:VideoGame ;
+    schema:datePublished "2024-09-06"^^xsd:date ;
+    schema:gamePlatform "PlayStation 5" ;
+    schema:name "Astro Bot" ;
+    schema:sameAs wd:Q126199700 .
+
+gg:BaldursGate3 a schema:VideoGame ;
+    schema:datePublished "2023-08-03"^^xsd:date ;
+    schema:gamePlatform "PC (Windows)",
+        "PlayStation 5",
+        "Xbox Series X/S" ;
+    schema:name "Baldur's Gate 3" ;
+    schema:sameAs wd:Q64441774 .
+
+gg:Bloodborne a schema:VideoGame ;
+    schema:datePublished "2015-03-24"^^xsd:date ;
+    schema:gamePlatform "PlayStation 4" ;
+... (96 triples generados)
+
+====================================================================================================
+ 08_recursos_sin_enlace.rq  |  Recursos que no tienen enlace con Wikidata
+ Técnicas: FILTER NOT EXISTS, VALUES
+====================================================================================================
+tipo        nombre             
+---------------------------------
+Genero      Acción             
+Genero      Mundo abierto      
+Genero      Rol por turnos     
+Videojuego  Super Mario Odyssey
+(4 filas)
+
